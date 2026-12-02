@@ -34,12 +34,14 @@ node skills/bid-proposal-local/scripts/bid-tool.mjs status --project ./runs/loca
 # 相对链接检查
 node source/scripts/verify-links.js
 
-# CLI 测试（17 项）
+# CLI 测试（19 项）
 node --test skills/bid-proposal-local/tests/bid-tool.test.mjs
 
 # 统一复验（需 Playwright + Edge/Chrome）
 node source/scripts/verify-release.js --out ./.review/validation
 ```
+
+测试默认把临时项目写在作品包内的 `.tests-tmp/`（已忽略）；`运行测试.cmd` 会改用系统临时目录 `%TEMP%`，更快且不污染作品包。
 
 ## 启动脚本
 

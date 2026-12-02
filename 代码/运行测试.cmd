@@ -9,6 +9,7 @@ if not defined PKG (
   exit /b 1
 )
 cd /d "%PKG%"
+set "BID_TEST_TMP=%TEMP%\bid-proposal-tests-%RANDOM%"
 echo [1/2] Checking relative links...
 node source\scripts\verify-links.js
 if errorlevel 1 goto :failed

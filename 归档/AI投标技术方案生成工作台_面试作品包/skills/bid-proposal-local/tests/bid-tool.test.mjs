@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runCli } from '../scripts/bid-tool.mjs';
 
 const SKILL_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const CLI = path.join(SKILL_DIR, 'scripts', 'bid-tool.mjs');
@@ -31,6 +32,10 @@ function workspace(label) {
 }
 
 function run(args) {
+  return runCli(args);
+}
+
+function runProcess(args) {
   logSeq += 1;
   const stdoutPath = path.join(LOG_DIR, `stdout-${logSeq}.log`);
   const stderrPath = path.join(LOG_DIR, `stderr-${logSeq}.log`);
@@ -751,4 +756,17 @@ test('完整写入流程结束后没有 .tmp- 临时文件残留', () => {
   assert.ok(relativeFiles.includes('drafts.json'));
   assert.ok(fs.existsSync(path.join(outDir, 'bid-proposal.md')));
   assert.ok(fs.existsSync(path.join(outDir, 'bid-proposal.html')));
+});
+
+test('CLI 独立进程：--help 退出码 0 且输出用法', () => {
+  const result = runProcess(['--help']);
+  assertOk(result, 'help');
+  assertIncludes(result.stdout, '用法：', 'help stdout');
+  assertIncludes(result.stdout, 'bid-proposal-local', 'help stdout');
+});
+
+test('CLI 独立进程：未知命令退出码 2', () => {
+  const result = runProcess(['not-a-command']);
+  assertFail(result, 2, 'unknown command');
+  assertIncludes(result.stderr, '未知命令', 'unknown command stderr');
 });

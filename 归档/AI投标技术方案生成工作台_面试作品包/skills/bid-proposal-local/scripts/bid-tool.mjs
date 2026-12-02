@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomBytes } from 'node:crypto';
 import { TextDecoder } from 'node:util';
+import { pathToFileURL } from 'node:url';
 
 const PROJECT_KIND = 'bid-proposal-local/project';
 const TOOL_VERSION = 1;
@@ -1415,22 +1416,20 @@ function cmdDemo(options) {
   runDemo(outDir);
 }
 
-function main() {
-  const argv = process.argv.slice(2);
+function runMain(argv = process.argv.slice(2)) {
   const command = argv[0];
   if (!command) {
     printUsage();
-    process.exitCode = 2;
-    return;
+    return 2;
   }
   if (command === '--help' || command === '-h' || command === 'help') {
     printUsage();
-    return;
+    return 0;
   }
   const options = parseFlags(argv.slice(1));
   if (options.help) {
     printUsage();
-    return;
+    return 0;
   }
   const handlers = {
     init: cmdInit,
@@ -1446,17 +1445,52 @@ function main() {
   const handler = handlers[command];
   if (!handler) fail(`未知命令：${command}`, 2);
   handler(options);
+  return 0;
 }
 
-try {
-  main();
-} catch (error) {
-  if (error instanceof CliError) {
-    console.error(`错误：${error.message}`);
-    if (error.exitCode === 2) console.error('使用 --help 查看命令用法。');
-    process.exitCode = error.exitCode;
-  } else {
-    console.error('错误：未预期的内部错误，操作未完成。');
-    process.exitCode = 1;
+function cliErrorLines(error) {
+  const lines = [`错误：${error.message}`];
+  if (error.exitCode === 2) lines.push('使用 --help 查看命令用法。');
+  return lines;
+}
+
+// 供测试在进程内调用；不改变 CLI 的输出与退出码语义。
+export function runCli(argv = process.argv.slice(2)) {
+  const stdout = [];
+  const stderr = [];
+  const originalLog = console.log;
+  const originalError = console.error;
+  console.log = (...args) => stdout.push(args.map(String).join(' '));
+  console.error = (...args) => stderr.push(args.map(String).join(' '));
+  try {
+    const status = runMain(argv);
+    return { status, stdout: stdout.join('\n'), stderr: stderr.join('\n') };
+  } catch (error) {
+    if (error instanceof CliError) {
+      stderr.push(...cliErrorLines(error));
+      return { status: error.exitCode, stdout: stdout.join('\n'), stderr: stderr.join('\n') };
+    }
+    stderr.push('错误：未预期的内部错误，操作未完成。');
+    return { status: 1, stdout: stdout.join('\n'), stderr: stderr.join('\n') };
+  } finally {
+    console.log = originalLog;
+    console.error = originalError;
+  }
+}
+
+const isDirectRun = process.argv[1]
+  && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isDirectRun) {
+  try {
+    process.exitCode = runMain();
+  } catch (error) {
+    if (error instanceof CliError) {
+      console.error(...cliErrorLines(error));
+      process.exitCode = error.exitCode;
+    } else {
+      console.error('错误：未预期的内部错误，操作未完成。');
+      process.exitCode = 1;
+    }
   }
 }
