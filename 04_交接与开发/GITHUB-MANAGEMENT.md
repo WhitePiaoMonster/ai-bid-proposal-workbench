@@ -42,7 +42,7 @@ git push -u origin main
 - 权限：`contents: read`；
 - `actions/checkout@v7`，`persist-credentials: false`；
 - `actions/setup-node@v7`，Node.js 24，`package-manager-cache: false`；
-- 在作品包目录运行 `node source/scripts/verify-links.js` 和 `node --test skills/bid-proposal-local/tests/bid-tool.test.mjs`；
+- 在作品包目录运行 `node source/scripts/verify-links.js` 和 `node --test skills/bid-proposal-local/tests/bid-tool.test.mjs skills/bid-proposal-local/tests/llm-run.test.mjs`；
 - 不安装依赖、不使用仓库密钥、不向仓库写回内容。
 
 ## 5. 分支与 PR
@@ -62,7 +62,7 @@ git push -u origin main
 ```bash
 cd "01_作品与演示/AI投标技术方案生成工作台_面试作品包"
 node source/scripts/verify-links.js
-node --test skills/bid-proposal-local/tests/bid-tool.test.mjs
+node --test skills/bid-proposal-local/tests/bid-tool.test.mjs skills/bid-proposal-local/tests/llm-run.test.mjs
 git diff --check
 ```
 

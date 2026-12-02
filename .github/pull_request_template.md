@@ -18,7 +18,7 @@ Closes #
 ```bash
 cd "01_作品与演示/AI投标技术方案生成工作台_面试作品包"
 node source/scripts/verify-links.js
-node --test skills/bid-proposal-local/tests/bid-tool.test.mjs
+node --test skills/bid-proposal-local/tests/bid-tool.test.mjs skills/bid-proposal-local/tests/llm-run.test.mjs
 ```
 
 结果：

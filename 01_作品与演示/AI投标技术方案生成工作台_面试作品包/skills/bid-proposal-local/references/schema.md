@@ -1,6 +1,6 @@
 # bid-proposal-local JSON 契约
 
-本文描述 `scripts/bid-tool.mjs` 实际读取和写出的 JSON 结构，以及可直接复制修改的最小样例。CLI 只使用 Node.js 内置模块，不联网、不调用模型、不保存凭据。
+本文描述 `scripts/bid-tool.mjs` 实际读取和写出的 JSON 结构，以及可直接复制修改的最小样例。CLI 只使用 Node.js 内置模块，不联网、不调用模型、不保存凭据。可选的 `scripts/llm-run.mjs` 会调用 OpenAI 兼容接口生成候选抽取，但产物仍需通过同一套 `extraction --file` 校验与人工确认；见 [SKILL.md](../SKILL.md)。
 
 ## 1. 通用约定
 

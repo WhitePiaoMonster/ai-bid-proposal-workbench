@@ -9,12 +9,39 @@
 ## 运行演示和测试
 
 1. 双击 `运行演示.cmd`：用模拟数据跑完整流程，输出到作品包的 `runs\local-demo-<时间戳>\`，生成 Markdown 和可打印 HTML。
-2. 双击 `运行测试.cmd`：检查作品包链接，并运行 19 项 CLI 测试。
+2. 双击 `运行测试.cmd`：检查作品包链接，并运行全部 CLI 测试（含真实 API 适配层的 mock 测试）。
 3. 双击 `完整校验.cmd`：统一复验，需要 Playwright 和本机 Edge/Chrome；浏览器起不来时会记录为环境阻塞。
 
 运行演示和测试需要先安装 Node.js 18 或更高版本。没有安装的话，到 Node.js 官网下载 LTS 版本即可。只打开交互演示和作品集不需要 Node.js。
 
 如果双击后窗口一闪就消失，说明启动时出错了：在文件夹地址栏输入 `cmd` 回车，再输入脚本文件名（例如 `运行演示.cmd`）回车，就能看到完整的错误信息。
+
+## 调用真实 API（可选，DeepSeek）
+
+默认演示和测试都不联网。若要让本地工具自己调用真实模型做“评分项抽取”，按下面操作；Key 只放本机，不要发给别人。在 `02_运行工具` 文件夹的地址栏输入 `powershell` 回车，再执行下面的命令。
+
+1. 进入 skill 目录，复制配置文件并填入 Key：
+   ```powershell
+   cd "..\01_作品与演示\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local"
+   Copy-Item .env.example .env
+   notepad .env
+   ```
+2. 先建一个真实项目（把 `<你的招标.md>` 换成 UTF-8 TXT/Markdown 的路径；`--total` 按招标文件总分修改，示例为 100）：
+   ```powershell
+   node scripts\bid-tool.mjs init --project ..\..\runs\api-demo-01 --input "<你的招标.md>" --name "API 测试" --total 100
+   ```
+3. 先做不联网检查，再调用模型：
+   ```powershell
+   node scripts\llm-run.mjs extraction --project ..\..\runs\api-demo-01 --dry-run
+   node scripts\llm-run.mjs extraction --project ..\..\runs\api-demo-01
+   ```
+4. 人工核对 `extraction.draft.json`，再导入并由真人确认：
+   ```powershell
+   node scripts\bid-tool.mjs extraction --project ..\..\runs\api-demo-01 --file ..\..\runs\api-demo-01\extraction.draft.json
+   node scripts\bid-tool.mjs confirm-extraction --project ..\..\runs\api-demo-01 --reviewer <真人姓名>
+   ```
+
+当前只接“抽取”一步，单次调用默认上限 40,000 字符，不会自动分块。更长的招标文件需要按章节拆分。Key 只从 `.env` 或环境变量读取，不会写进日志；`.env` 和 `runs\` 都已被 git 忽略。
 
 ## 代码在哪里（给开发人员）
 
@@ -22,7 +49,9 @@
 |---|---|
 | 本地 skill 说明 | `..\01_作品与演示\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\SKILL.md` |
 | CLI 主程序 | `..\01_作品与演示\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\scripts\bid-tool.mjs` |
+| 真实 API 抽取适配层 | `..\01_作品与演示\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\scripts\llm-run.mjs` |
 | CLI 测试 | `..\01_作品与演示\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\tests\bid-tool.test.mjs` |
+| API 适配层测试 | `..\01_作品与演示\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\tests\llm-run.test.mjs` |
 | 数据格式与工作流映射 | `..\01_作品与演示\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\references\` |
 | 文档构建与校验脚本 | `..\01_作品与演示\AI投标技术方案生成工作台_面试作品包\source\scripts\` |
 | 交互原型（浏览器直接打开） | `..\01_作品与演示\AI投标技术方案生成工作台_面试作品包\demo.html` |
@@ -42,8 +71,8 @@ node skills/bid-proposal-local/scripts/bid-tool.mjs status --project ./runs/loca
 # 相对链接检查
 node source/scripts/verify-links.js
 
-# CLI 测试（19 项）
-node --test skills/bid-proposal-local/tests/bid-tool.test.mjs
+# 全部 CLI 测试（含 API 适配层 mock）
+node --test skills/bid-proposal-local/tests/bid-tool.test.mjs skills/bid-proposal-local/tests/llm-run.test.mjs
 
 # 统一复验（需 Playwright + Edge/Chrome）
 node source/scripts/verify-release.js --out ./.review/validation

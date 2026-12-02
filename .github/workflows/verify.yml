@@ -37,4 +37,4 @@ jobs:
         run: node source/scripts/verify-links.js
 
       - name: Run local skill tests
-        run: node --test skills/bid-proposal-local/tests/bid-tool.test.mjs
+        run: node --test skills/bid-proposal-local/tests/bid-tool.test.mjs skills/bid-proposal-local/tests/llm-run.test.mjs

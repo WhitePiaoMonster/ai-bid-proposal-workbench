@@ -29,16 +29,18 @@ node skills/bid-proposal-local/scripts/bid-tool.mjs status --project ./runs/loca
 
 演示将生成 Markdown、可打印 HTML 和阶段记录，两次确认均为模拟。使用真实材料时，先准备 UTF-8 TXT/Markdown，按 [SKILL.md](skills/bid-proposal-local/SKILL.md) 由宿主 AI 抽取、设计大纲和起草，由真人确认，CLI 校验并导出。PDF/DOCX 输入需先转换为保留页码或条款来源的文本。提交前由投标团队终审。
 
+工作副本另含可选的 `skills/bid-proposal-local/scripts/llm-run.mjs`，可调用 DeepSeek 等 OpenAI 兼容接口生成候选抽取；默认不使用，CLI 本身仍不联网。Key 只从本机 `.env` 或环境变量读取，候选结果不会自动导入或确认。
+
 ## 验证与边界
 
 - 2026-11-14 复验原型 42 项浏览器 smoke、本地工具 17 项 CLI 测试通过。390px 的历史检查显示新增确认页无页面级横向溢出，评分表可内部滚动。
 - 95% 是规则门槛。4–8 小时、98% 成功率和单份成本 ≤¥20 是试点目标，真实访谈、生成质量评测与扣子/飞书联调仍待执行。
-- 原型的飞书地址与进度属于模拟。CLI 只读写本地文件并校验状态，语义任务由使用 skill 的 AI 承担。
+- 原型的飞书地址与进度属于模拟。CLI 本身只读写本地文件并校验状态，语义任务由使用 skill 的 AI 承担；可选的 `llm-run.mjs` 适配层才会联网，且只产出候选 JSON。
 - 在线飞书材料尚未复核。本版依据作品包内七份提示词与原始扣子工作流快照。
 
 ```powershell
 node source/scripts/verify-links.js
-node --test skills/bid-proposal-local/tests/bid-tool.test.mjs
+node --test skills/bid-proposal-local/tests/bid-tool.test.mjs skills/bid-proposal-local/tests/llm-run.test.mjs
 ```
 
 ## 当前版本与复验

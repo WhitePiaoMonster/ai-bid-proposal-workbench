@@ -44,6 +44,38 @@ description: 本地投标技术方案工作流。由 AI 读取招标文本、抽
 5. 先合并，再只调用一次 `extraction --file`；不要逐块导入后指望 CLI 自动合并（每次导入都会覆盖当前抽取并清空下游）。
 6. 由真人逐条核对 ID、分值、`source`/`chunk_id` 与证据缺口后，再运行 `confirm-extraction`；AI 不得冒充确认者。
 
+## 真实 API 抽取（可选，DeepSeek）
+
+默认流程由运行本 skill 的 AI 完成抽取，`bid-tool.mjs` 不联网。若要让本地脚本自己调用真实模型，使用独立的 `scripts/llm-run.mjs`。它只生成候选 JSON，不导入、不确认；`bid-tool.mjs` 仍然负责校验和两道人工门。
+
+1. 准备配置：把 `.env.example` 复制为 `.env`，填入 Key。`.env` 已被 git 忽略，不要提交、截图或打包。
+   ```text
+   BID_LLM_BASE_URL=https://api.deepseek.com/v1
+   BID_LLM_MODEL=deepseek-chat
+   BID_LLM_API_KEY=sk-...
+   ```
+2. 先用主流程第 1 步建立真实项目，再检查配置与来源（不调用 API）：
+   ```powershell
+   node scripts/llm-run.mjs extraction --project <项目目录> --dry-run
+   ```
+3. 调用模型生成候选：
+   ```powershell
+   node scripts/llm-run.mjs extraction --project <项目目录>
+   ```
+   - 输出 `<项目目录>/extraction.draft.json` 和 `llm-usage.json`（模型、token、耗时，不含 Key）。
+   - 校验失败时保留 `extraction.draft.invalid.json` 与 `llm-raw-response.txt`，不会自动改分或补项。
+4. 人工核对候选后，再手动导入：
+   ```powershell
+   node scripts/bid-tool.mjs extraction --project <项目目录> --file <项目目录>/extraction.draft.json
+   ```
+5. 由真人运行 `confirm-extraction --reviewer <真人姓名>`；AI 不得自动确认，也不得冒充确认者。
+
+边界：
+
+- 当前只接“抽取”一步；大纲和正文仍按原流程由宿主 AI 或人工完成。
+- 单次调用默认上限 40,000 字符（可调到 50,000），不会自动分块。更长的招标文件需按章节或评分表拆分后分别建项目，避免把评分项拆错。
+- 不支持 `--api-key` 命令行参数；Key 只从环境变量或 `.env` 读取，不会打印到日志。真实招标材料发送给第三方 API 前，需确认授权并脱敏。
+
 ## 模拟演示
 
 `node scripts/bid-tool.mjs demo --out <目录>`

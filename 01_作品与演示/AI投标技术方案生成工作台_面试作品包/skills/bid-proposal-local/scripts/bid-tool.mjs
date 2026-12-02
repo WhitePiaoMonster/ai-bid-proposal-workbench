@@ -199,7 +199,7 @@ function readSourceText(inputPath) {
   return { buffer, text, base: path.basename(resolved) };
 }
 
-function normalizeExtraction(data, totalScore) {
+export function normalizeExtraction(data, totalScore) {
   assertObject(data, '抽取结果');
   if (!Array.isArray(data.items) || data.items.length === 0) {
     fail('抽取结果的 items 必须是非空数组');

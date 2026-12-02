@@ -22,8 +22,8 @@ echo [1/2] 检查相对链接……
 node source\scripts\verify-links.js
 if errorlevel 1 goto :failed
 echo.
-echo [2/2] 运行 19 项 CLI 测试……
-node --test skills\bid-proposal-local\tests\bid-tool.test.mjs
+echo [2/2] 运行全部 CLI 测试……
+node --test skills\bid-proposal-local\tests\bid-tool.test.mjs skills\bid-proposal-local\tests\llm-run.test.mjs
 if errorlevel 1 goto :failed
 echo.
 echo 全部检查通过。

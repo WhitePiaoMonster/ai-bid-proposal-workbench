@@ -4,7 +4,7 @@ This project is an AI Product Manager interview portfolio for the **AI 投标技
 
 ## Read first
 
-1. `HANDOVER.md` — full handover: project map, build pipeline, known issues, next tasks.
+1. `04_交接与开发/HANDOVER.md` — full handover: project map, build pipeline, known issues, next tasks.
 2. `01_作品与演示/AI投标技术方案生成工作台_面试作品包/README.md` — what the package contains and how to open it.
 3. `01_作品与演示/AI投标技术方案生成工作台_面试作品包/docs/06-interview-story.docx` — 30s / 2min / 10min interview narrative.
 4. `../_归档/AI投标技术方案生成工作台/历史归档_2026-12-02/sdlc/README.md` — development workflow, intent, spec, plan, and verification evidence for the next iteration.
@@ -22,6 +22,7 @@ This project is an AI Product Manager interview portfolio for the **AI 投标技
 - Do not present target values (4–8h, 95%, 98%, ≤¥20) as actual results. They are hypotheses and are labelled as such.
 - Do not remove “演示模式 / 模拟数据” labels from the demo. It is mock-only and has no real Coze/Feishu connection.
 - Do not put PAT / API keys in the page, code, logs, or error messages.
+- The optional `scripts/llm-run.mjs` adapter may call an OpenAI-compatible endpoint. `bid-tool.mjs` stays offline; adapter output is a candidate only and must never auto-run `confirm-extraction` or `confirm-outline`.
 - Do not fabricate company qualifications, cases, personnel, certificates, or contract amounts in generated bid content.
 - Keep the product principles: 评分驱动 (scoring-driven), 证据优先 (evidence-first), 人在环路 (human-in-the-loop).
 
