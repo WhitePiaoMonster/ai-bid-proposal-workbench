@@ -1,6 +1,11 @@
 # 统一文本换行，避免 Windows 开发与 Ubuntu CI 产生无意义差异
 * text=auto eol=lf
 
+# Windows 批处理必须用 CRLF，否则 cmd 解析 for / goto 可能出错
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
 # 二进制交付物
 *.docx binary
 *.pdf binary
