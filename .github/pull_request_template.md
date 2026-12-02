@@ -16,7 +16,7 @@ Closes #
 请粘贴实际执行的命令与结果；未执行的项目说明原因。
 
 ```bash
-cd "AI投标技术方案生成工作台_面试作品包"
+cd "01_作品与演示/AI投标技术方案生成工作台_面试作品包"
 node source/scripts/verify-links.js
 node --test skills/bid-proposal-local/tests/bid-tool.test.mjs
 ```

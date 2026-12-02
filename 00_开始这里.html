@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 投标技术方案生成工作台 · 开始这里</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5f7fb;
+    --panel: #ffffff;
+    --ink: #1d2433;
+    --ink-2: #5b6475;
+    --line: #e3e7ef;
+    --brand: #2357d9;
+    --brand-soft: #eaf0ff;
+    --accent: #0b7a5c;
+    --accent-soft: #e8f6f1;
+    --warn: #8a5a00;
+    --warn-soft: #fff6df;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { margin-bottom: 32px; }
+  .eyebrow {
+    display: inline-block; padding: 4px 10px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand);
+    font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  }
+  h1 { margin: 14px 0 8px; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; }
+  .lead { margin: 0; color: var(--ink-2); font-size: 17px; max-width: 760px; }
+  h2 { margin: 40px 0 14px; font-size: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card {
+    display: block; padding: 20px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; color: inherit; text-decoration: none;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  a.card:hover { border-color: #b9c8f2; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(35, 87, 217, .09); }
+  .num { font-size: 12px; font-weight: 800; color: var(--brand); letter-spacing: .08em; }
+  .card h3 { margin: 6px 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .go { display: inline-block; margin-top: 12px; color: var(--brand); font-size: 14px; font-weight: 700; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+  }
+  .steps { margin: 0; padding-left: 20px; }
+  .steps li { margin: 8px 0; }
+  code {
+    padding: 2px 6px; border-radius: 6px; background: #f0f2f7;
+    font-family: "Cascadia Mono", Consolas, monospace; font-size: .92em;
+  }
+  .note {
+    background: var(--warn-soft); border: 1px solid #f0dfb0; color: var(--warn);
+    border-radius: 12px; padding: 14px 16px; font-size: 14px;
+  }
+  .ok { color: var(--accent); background: var(--accent-soft); border-color: #c9e8dd; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; }
+  .links a { color: var(--brand); text-decoration: none; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
+  @media (max-width: 520px) { .wrap { padding: 32px 16px 48px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">本地导航 · 不联网</span>
+    <h1>AI 投标技术方案生成工作台</h1>
+    <p class="lead">第一次打开，从这里开始。下面的按钮都是本地文件，双击即可打开；所有演示数据都是模拟数据。</p>
+  </header>
+
+  <h2>01 · 看作品</h2>
+  <div class="grid">
+    <a class="card" href="01_作品与演示/AI投标技术方案生成工作台_面试作品包/index.html">
+      <div class="num">作品集</div>
+      <h3>面试作品集首页</h3>
+      <p>产品思路、关键决策、验证过程和交付边界的汇总入口。</p>
+      <span class="go">打开作品集 →</span>
+    </a>
+    <a class="card" href="01_作品与演示/AI投标技术方案生成工作台_面试作品包/demo.html">
+      <div class="num">交互演示</div>
+      <h3>五分钟交互原型</h3>
+      <p>评分项抽取、大纲确认、95% 覆盖门禁、生成与失败重试。</p>
+      <span class="go">打开演示 →</span>
+    </a>
+    <a class="card" href="01_作品与演示/AI投标技术方案生成工作台_面试作品包/docs/07-delivery-update.html">
+      <div class="num">说明</div>
+      <h3>V1.1 能力与验收增补</h3>
+      <p>当前版本做了什么、为什么这样做、验证到哪一步。</p>
+      <span class="go">阅读说明 →</span>
+    </a>
+    <a class="card" href="01_作品与演示/AI投标技术方案生成工作台_面试作品包/portfolio.pdf">
+      <div class="num">打印版</div>
+      <h3>作品集 PDF</h3>
+      <p>适合顺序阅读和打印，内容对应 V1.0 基线。</p>
+      <span class="go">打开 PDF →</span>
+    </a>
+  </div>
+
+  <h2>02 · 运行本地工具</h2>
+  <div class="panel">
+    <ol class="steps">
+      <li>打开 <code>02_运行工具</code> 文件夹。</li>
+      <li>双击 <code>运行演示.cmd</code>，会生成一份模拟投标初稿（Markdown + 可打印 HTML）。</li>
+      <li>想检查链接和测试，双击 <code>运行测试.cmd</code>；想跑完整复验，双击 <code>完整校验.cmd</code>。</li>
+    </ol>
+    <p class="note" style="margin-top:14px">需要先安装 Node.js 18 或更高版本。脚本会自动找到 <code>01_作品与演示</code> 里的作品包，不需要手动改路径。演示输出始终标记“演示模式 / 模拟数据”。</p>
+    <p style="margin:14px 0 0"><a class="go" href="02_运行工具/README.md">查看运行说明 →</a></p>
+  </div>
+
+  <h2>03 · 发布包</h2>
+  <div class="panel">
+    <p style="margin:0 0 8px">交付给面试官时使用带版本的 ZIP；解压后从作品包内的 <code>index.html</code> 开始。</p>
+    <div class="links">
+      <a href="03_发布包/AI投标技术方案生成工作台_面试作品包_v1.1.1.zip">V1.1.1 ZIP</a>
+      <a href="03_发布包/AI投标技术方案生成工作台_面试作品包_v1.1.1.zip.sha256">SHA-256 校验和</a>
+    </div>
+  </div>
+
+  <h2>04 · 交接与开发</h2>
+  <div class="panel">
+    <div class="links">
+      <a href="04_交接与开发/HANDOVER.md">项目交接说明（HANDOVER）</a>
+      <a href="04_交接与开发/GITHUB-MANAGEMENT.md">GitHub 管理说明</a>
+      <a href="AGENTS.md">给 AI 工具的项目说明（AGENTS）</a>
+    </div>
+  </div>
+
+  <h2>不用管的文件</h2>
+  <div class="note">
+    <p style="margin:0 0 6px">下面这些是给程序或 Git 用的，平时不用打开，也不建议删除：</p>
+    <p style="margin:0"><code>.git</code>　<code>.github</code>　<code>.agents</code>　<code>.gitignore</code>　<code>.gitattributes</code></p>
+  </div>
+
+  <footer>
+    本页只是本地导航，不会发起网络请求。作品包内部结构保持自包含，历史文档和旧版本已移到工作区外的 <code>_归档</code>。
+  </footer>
+</div>
+</body>
+</html>
