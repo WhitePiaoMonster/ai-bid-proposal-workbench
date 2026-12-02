@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: 归档/AI投标技术方案生成工作台_面试作品包
+        working-directory: AI投标技术方案生成工作台_面试作品包
     steps:
       - name: Checkout
         uses: actions/checkout@v7

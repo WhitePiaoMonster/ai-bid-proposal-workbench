@@ -19,11 +19,6 @@ coverage/
 .tests-tmp/
 .agents/skills/bid-proposal-local/
 
-# 本地归档（重复文件、原始素材、评审产物；作品包工作副本保留跟踪）
-归档/重复文件/
-归档/评审产物/
-归档/原始素材/
-
 # 本地真实运行数据；samples/ 为演示数据，保留提交
 runs/
 zis2qnAe

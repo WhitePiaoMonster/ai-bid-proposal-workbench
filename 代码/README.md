@@ -1,18 +1,18 @@
 # 运行代码入口
 
-本文件夹**不存放代码副本**。项目的全部运行代码自包含在 `归档/AI投标技术方案生成工作台_面试作品包/` 内，与该版本的发布 ZIP（`归档/AI投标技术方案生成工作台_面试作品包_v1.1.1.zip`）文件结构一致。此处的说明和启动脚本只负责把运行入口集中到一处，作品包仍可单独解压、离线运行。
+本文件夹**不存放代码副本**。项目的全部运行代码自包含在 `AI投标技术方案生成工作台_面试作品包/` 内，与该版本的发布 ZIP（`AI投标技术方案生成工作台_面试作品包_v1.1.1.zip`）文件结构一致。此处的说明和启动脚本只负责把运行入口集中到一处，作品包仍可单独解压、离线运行。
 
 ## 代码位置
 
 | 用途 | 路径（相对本文件夹） |
 |---|---|
-| 本地 skill 说明 | `..\归档\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\SKILL.md` |
-| CLI 主程序 | `..\归档\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\scripts\bid-tool.mjs` |
-| CLI 测试 | `..\归档\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\tests\bid-tool.test.mjs` |
-| 数据格式与工作流映射 | `..\归档\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\references\` |
-| 文档构建与校验脚本 | `..\归档\AI投标技术方案生成工作台_面试作品包\source\scripts\` |
-| 交互原型（浏览器直接打开） | `..\归档\AI投标技术方案生成工作台_面试作品包\demo.html` |
-| 作品集首页 | `..\归档\AI投标技术方案生成工作台_面试作品包\index.html` |
+| 本地 skill 说明 | `..\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\SKILL.md` |
+| CLI 主程序 | `..\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\scripts\bid-tool.mjs` |
+| CLI 测试 | `..\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\tests\bid-tool.test.mjs` |
+| 数据格式与工作流映射 | `..\AI投标技术方案生成工作台_面试作品包\skills\bid-proposal-local\references\` |
+| 文档构建与校验脚本 | `..\AI投标技术方案生成工作台_面试作品包\source\scripts\` |
+| 交互原型（浏览器直接打开） | `..\AI投标技术方案生成工作台_面试作品包\demo.html` |
+| 作品集首页 | `..\AI投标技术方案生成工作台_面试作品包\index.html` |
 
 ## 环境要求
 

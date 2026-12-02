@@ -14,7 +14,7 @@
 所有者确认前，只做本地检查，不执行提交。确认前至少检查：
 
 1. `git status --short` 只包含预期文件；
-2. 不包含 `.env`、ZIP、`runs/`、`归档/重复文件/`、`归档/评审产物/`、`归档/原始素材/`、`.review/`、`.worktrees/`、`.tests-tmp/`、`.demo-smoke-cache/`、`node_modules/`；
+2. 不包含 `.env`、ZIP、`runs/`、`.review/`、`.worktrees/`、`.tests-tmp/`、`.demo-smoke-cache/`、`node_modules/`；
 3. 不包含 PAT、API Key、Cookie、真实客户或投标材料；
 4. `git diff --check` 无空白错误；
 5. 目标值仍标注为假设，demo 仍保留“演示模式 / 模拟数据”标识。
@@ -60,7 +60,7 @@ git push -u origin main
 ## 7. 本地验证命令
 
 ```bash
-cd "归档/AI投标技术方案生成工作台_面试作品包"
+cd "AI投标技术方案生成工作台_面试作品包"
 node source/scripts/verify-links.js
 node --test skills/bid-proposal-local/tests/bid-tool.test.mjs
 git diff --check
@@ -71,5 +71,5 @@ git diff --check
 ## 8. 安全与发布
 
 - 若不慎提交凭据：立即停止推送并轮换凭据，再在所有者确认后清理历史；不要在 Issue/PR 中复述凭据。
-- 若 ZIP、`runs/`、`归档/重复文件/` 等已被 Git 跟踪，确认后执行 `git rm --cached`，不要直接删除本地真实数据。
+- 若 ZIP、`runs/` 等已被 Git 跟踪，确认后执行 `git rm --cached`，不要直接删除本地真实数据。
 - 当前不创建 Release、Packages、Pages 或自动部署；如后续需要，单独增加工作流并再次确认权限与密钥。
