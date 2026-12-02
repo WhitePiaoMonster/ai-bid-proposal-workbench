@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomBytes } from 'node:crypto';
 import { TextDecoder } from 'node:util';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const PROJECT_KIND = 'bid-proposal-local/project';
 const TOOL_VERSION = 1;
@@ -1478,8 +1478,11 @@ export function runCli(argv = process.argv.slice(2)) {
   }
 }
 
-const isDirectRun = process.argv[1]
-  && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+const entryPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
+const selfPath = fileURLToPath(import.meta.url);
+const isDirectRun = entryPath && (process.platform === 'win32'
+  ? entryPath.toLowerCase() === selfPath.toLowerCase()
+  : entryPath === selfPath);
 
 if (isDirectRun) {
   try {
