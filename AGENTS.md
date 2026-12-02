@@ -27,7 +27,7 @@ This project is an AI Product Manager interview portfolio for the **AI 投标技
 
 ## Build / verify
 
-运行入口和命令速查见根目录 `代码/README.md`。作品包保持自包含：不要将 `skills/`、`source/scripts/`、`demo.html` 移出包外，否则会破坏与 V1.1.1 ZIP 的一致性；归档与旧版本位置见 `归档/README.md`。
+运行入口和命令速查见根目录 `代码/README.md`。作品包保持自包含：不要将 `skills/`、`source/scripts/`、`demo.html` 移出包外，否则会破坏与 V1.1.1 ZIP 的一致性；开发分支的改动在重新打包前不进入 ZIP。归档与旧版本位置见 `归档/README.md`。
 
 ```bash
 cd "归档/AI投标技术方案生成工作台_面试作品包/source"

@@ -12,7 +12,7 @@
 |---|---|---|
 | `AI投标技术方案生成工作台_面试作品包_v1.1.1.zip` | 5.0MB | 当前发布包，67 个文件；SHA-256 见同目录 `.sha256` 文件 |
 | `AI投标技术方案生成工作台_面试作品包_v1.1.1.zip.sha256` | 130 字节 | 发布包校验和 |
-| `AI投标技术方案生成工作台_面试作品包/` | 当前工作副本 | 文件结构同 V1.1.1 ZIP（另有 `evaluation/runs/` 本地样本）；2026-12-02 对 `demo.html` 做了加速修改，ZIP 仍是 V1.1.1 发布快照 |
+| `AI投标技术方案生成工作台_面试作品包/` | 当前工作副本（V1.1.1 基线 + perf 优化） | 文件结构同 V1.1.1 ZIP（另有 `evaluation/runs/` 本地样本）；2026-12-02 修改了 `demo.html`、CLI 入口和测试，ZIP 与 `release-manifest.json` 仍是 V1.1.1 发布快照 |
 | `重复文件/image.png` | 197,500 字节 | 与作品包 `assets/workflow-coze.png`、`source/assets/workflow-coze.png` 哈希一致（`f56e77…`），根目录重复副本 |
 | （已移出）旧工作树与解压副本 | 16MB / 9,631 行代码 | 2026-12-02 移到工作区外 `D:\Ai-workspace\_归档\AI投标技术方案生成工作台\重复代码副本_2026-12-02\`；都是重复副本，不影响运行 |
 | `原始素材/Workflow-biaoshu_write_11-draft-7931` | 扣子原始工作流包 | `MANIFEST.yml` 与 `biaoshu_write_11-draft.yaml` 同作品包 `source/workflow/` 哈希一致，按“原包”保留 |
