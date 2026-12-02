@@ -869,12 +869,13 @@ function viewProgress(){
         <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
           <button class="btn btn-ghost" data-action="projects">返回项目列表</button>
           <button class="btn btn-ghost" data-action="stop-wait">停止当前页面等待</button>
+          ${r.mode==='failure'?'':'<button class="btn btn-primary" data-action="skip-wait">立即完成（跳过等待）</button>'}
         </div>
       </div>
       <div>
         <div class="panel-title" style="margin:0 0 8px">过程消息 <span class="hint">实时</span></div>
         <div class="logbox" id="logbox">${logs}</div>
-        <p class="small muted" style="margin-top:10px">演示模式按预设节奏推进；真实接入后，阶段来自工作流回调或轮询。</p>
+        <p class="small muted" style="margin-top:10px">演示模式按预设节奏推进；可点击“立即完成”跳过模拟等待。真实接入后，阶段来自工作流回调或轮询。</p>
       </div>
     </div>`;
 }
@@ -1273,7 +1274,7 @@ function finishSuccess(){
   p.status='completed';p.updated=nowFull();p.doc='https://example.feishu.cn/docx/demo-'+String(Date.now()).slice(-6);p.words=28640;
   p.coverage=Number(stats.coverage.toFixed(1));p.coveredCount=stats.coveredCount;p.totalCount=stats.totalCount;p.placeholders=p.gate?(p.gate.extract||[]).filter(isPending).length:0;
   run.logs.push({t:nowTime(),text:'技术方案初稿已生成，已写入飞书文档（演示）',type:'ok'});
-  save();clearInterval(run.timer);
+  save();clearInterval(run.timer);if(run.stageTimer)clearTimeout(run.stageTimer);
   state.run=null;
   if(state.view==='progress'){state.view='success';render();}
 }
@@ -1410,6 +1411,7 @@ document.addEventListener('click',e=>{
   if(a==='chip'){const c=btn.dataset.chip;state.wizard.req=(state.wizard.req.trim()+'\n'+c).trim();gateTouched('wizard');render();return;}
   if(a==='set-mode'){state.mode=btn.dataset.mode;if(state.wizard)state.wizard.mode=state.mode;save();render();return;}
   if(a==='start-run'){startRun();return;}
+  if(a==='skip-wait'){finishSuccess();toast('已跳过模拟等待，直接完成');return;}
   if(a==='stop-wait'){stopRun();toast('已停止当前页面等待；任务状态仍保留在项目列表');state.view='projects';render();return;}
   if(a==='reset-demo'){stopRun();state.projects=clone(SEED);state.mode='success';state.filter='all';state.gate=null;state.retryId=null;save();toast('演示数据已重置');render();return;}
   if(a==='mock-config'){toast('演示模式：真实接入需在服务端配置，页面不保存密钥');return;}
