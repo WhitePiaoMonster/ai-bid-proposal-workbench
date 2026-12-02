@@ -1,0 +1,12 @@
+{
+  "sample_id": null,
+  "authorization_status": "pending",
+  "source_local_path": null,
+  "redaction_review": "pending",
+  "reviewers": [],
+  "adjudicator": null,
+  "model_version": null,
+  "skill_version": null,
+  "status": "awaiting_authorized_input",
+  "template_notice": "空模板：仅用于登记，不构成授权、脱敏或评测完成。"
+}

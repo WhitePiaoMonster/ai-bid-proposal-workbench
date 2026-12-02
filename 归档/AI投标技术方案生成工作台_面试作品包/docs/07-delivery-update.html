@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>需求、方案与验收增补</title><style>
+:root{color-scheme:light;color:#192d3a;background:#f3f0e7;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box} body{margin:0;padding:28px 16px} main{max-width:940px;margin:auto;padding:36px 48px;background:#fff;line-height:1.65;font-size:15px}
+.kicker{font-size:12px;color:#913b2c;letter-spacing:.08em;border-bottom:1px solid #cbbfb0;padding-bottom:8px;margin-bottom:18px}
+h1{font-size:30px;line-height:1.3;margin:0 0 20px} h2{font-size:20px;margin:26px 0 8px;color:#1b3a4a} h3{font-size:16px;margin:18px 0 6px}
+p,ul,ol,pre,table{margin:8px 0 13px} a{color:#1c5877} code{font-family:Consolas,monospace;overflow-wrap:anywhere} pre{padding:12px;background:#f3f4f5;white-space:pre-wrap;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto} th,td{padding:6px 8px;border:1px solid #d7d5cf;vertical-align:top;overflow-wrap:anywhere} th{background:#e9edf0;text-align:left} tbody tr:nth-child(even){background:#faf9f6}
+blockquote{border-left:3px solid #9d523c;margin:10px 0;padding:2px 12px;background:#faf4eb} .nav{margin:0 auto 12px;max-width:940px;font-size:13px}
+@page{size:A4;margin:15mm 15mm 16mm} @media print{body,main{margin:0;padding:0;max-width:none;background:#fff} main{font-size:10.5pt;line-height:1.55} h1{font-size:21pt} h2{font-size:14pt} h3{font-size:11.5pt} .nav{display:none} h1,h2,h3{break-after:avoid} tr{break-inside:avoid} thead{display:table-header-group} table,pre{font-size:9pt} p,li{widows:2;orphans:2} *{print-color-adjust:exact}}
+@media screen and (max-width:650px){body{padding:10px}main{padding:20px 14px}table{display:block;overflow-x:auto}h1{font-size:24px}}
+</style></head><body><nav class="nav"><a href="../index.html">返回作品集</a> · <a href="07-delivery-update.pdf">打印版 PDF</a></nav><main><div class="kicker">AI 投标技术方案生成工作台 · 07 / V1.1 交付增补</div><h1>交付更新 V1.1.1 本地工作流与验收口径</h1>
+<p>本文是 V1.0 六份文档的增补，不重建原 Word/PDF；与旧文档冲突时，以本文记录的当前实现为准。V1.1 的目标不是把原型做得更大，而是把“AI 能生成”推进到“团队敢确认、能导出、可复盘”。</p>
+<p>需要先说明版本关系：原六份文档仍是 V1.0 基线；本文与 08 是 V1.1 增补。V1.1 的本地 CLI、skill 和前端 demo 是三个不同层，不能互相冒充：CLI 证明状态与规则，demo 证明交互，skill 证明宿主 AI 的操作约束；三者都没有完成真实 Coze/飞书联调。</p>
+<h2>一、问题与用户假设</h2>
+<p>投标团队真正要买的不是“生成”，而是在截标前拿到一份能评审、能解释、能继续改的初稿。用户任务可拆成三段：读懂（评分项、资格项、废标条款）、搭骨架（评分项映射到章节）、填内容（有证据的正文）。三类角色的关注点不同：负责人关心漏项和交付风险，售前关心结构与复用，标书专员关心可核对和可导出。</p>
+<p>据此提出三条待验证假设。H1：把抽取确认、大纲确认做成阻塞门，能减少返工，其价值大于“一键直出”的速度；H2：评分覆盖率和待补充标记，比生成字数更能代表初稿可用性；H3：在真实项目中，初稿中位耗时 4–8 小时、成功率 98%、单份直接变动成本不超过 20 元是可能目标，但尚未测量。</p>
+<p>V1.0 工作流已证明主链路能跑，但诊断只作为改造方向：URL 被当作 document_id、循环写死 10 次、单章要求 2 万字、抽取上下文过短。它们没有被本轮验证为线上已修复，V2 修复清单见 <code>source/workflow/V2-REMEDIATION.md</code>，仍是待联调设计。</p>
+<h2>二、MVP 取舍：先做可控链路</h2>
+<p>V1.1 只支持 UTF-8 TXT/Markdown 输入、单机单用户、本地 CLI、两道确认和 Markdown/可打印 HTML 导出。PDF/OCR、Coze/飞书在线写入、多人协作、权限、自动投标、企业知识库全部后置。原因不是这些不重要，而是它们属于集成与组织问题，不能替代“评分是否抽全、大纲是否覆盖、确认是否有效”这三个核心验证。</p>
+<p>这个取舍的代价要说清楚：只测电子文本，会高估扫描件场景的可用性；本地单机无法验证协作与权限；可打印 HTML 不等于正式排版。原六份 Word/PDF 保持 V1.0 原样，不重建，避免同时维护两套事实。</p>
+<h2>三、方案：AI skill 做判断，CLI 做事实</h2>
+<p>新包 <code>skills/bid-proposal-local/</code> 把职责分开。宿主 AI 通过 skill 完成语义工作：从招标文本抽取评分项、生成大纲、逐章写 draft；Node 内置 CLI 完成确定性工作：校验 JSON、维护状态、按唯一评分 ID 去重、计算加权覆盖、记录哈希、落盘与导出。CLI 提供 init、extraction、confirm-extraction、outline、confirm-outline、drafts、export、status、demo 九个命令，主链路是：</p>
+<p><code>init → extraction → confirm-extraction → outline → confirm-outline → drafts → export</code></p>
+<p>关键边界：CLI 不调用模型、不联网；skill 不是模型，它只指导宿主 AI。没有宿主 AI 时，CLI 不会自动生成内容，只处理已有 JSON 和草稿。这样模型输出可以替换、可以重放，而状态和规则不依赖模型“心情”。</p>
+<h3>3.1 实际输入契约</h3>
+<p>抽取结果是一个对象，<code>items</code> 为非空数组。字段名和类型以当前 CLI 为准：</p>
+<pre><code class="language-json">{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: &quot;S-01&quot;,
+      &quot;title&quot;: &quot;总体技术架构&quot;,
+      &quot;score&quot;: 8,
+      &quot;criteria&quot;: &quot;先进性、扩展性、安全性&quot;,
+      &quot;evidence&quot;: &quot;【待人工补充】&quot;,
+      &quot;source&quot;: &quot;p.42 / 4.2&quot;,
+      &quot;mandatory&quot;: true
+    }
+  ]
+}
+</code></pre>
+<p>大纲也是一个对象，<code>chapters</code> 为非空数组。章节是平铺列表，不虚构 <code>parent_id</code>、<code>parent_hash</code> 或树形父子关系；数组顺序就是展示顺序：</p>
+<pre><code class="language-json">{
+  &quot;chapters&quot;: [
+    {
+      &quot;id&quot;: &quot;H-01&quot;,
+      &quot;title&quot;: &quot;总体技术方案&quot;,
+      &quot;scoring_refs&quot;: [&quot;S-01&quot;],
+      &quot;word_budget&quot;: 3000
+    }
+  ]
+}
+</code></pre>
+<p>正文同样是一个对象，<code>chapters</code> 为数组，一项对应一个已确认大纲章节：</p>
+<pre><code class="language-json">{
+  &quot;chapters&quot;: [
+    {&quot;id&quot;: &quot;H-01&quot;, &quot;text&quot;: &quot;正文 Markdown 内容……&quot;}
+  ]
+}
+</code></pre>
+<p>字段约束：<code>id</code> 在各自数组内唯一；<code>score</code> 是有限非负数；<code>mandatory</code> 可省略，省略按 <code>false</code>；<code>scoring_refs</code> 必须引用已存在的评分项；<code>word_budget</code> 是正整数；<code>text</code> 非空。项目总分在 <code>init --total</code> 时写入 <code>project.json</code>，抽取 <code>items</code> 的 <code>score</code> 合计必须等于该项目总分，CLI 不假定一定是 100 分。</p>
+<h3>3.2 覆盖率</h3>
+<p>覆盖率按唯一评分 ID 去重后加权计算：同一评分项被多个章节引用只计一次，<code>覆盖率 = 已覆盖唯一评分项分值合计 / 项目总分</code>。95% 是规则门禁，不是质量实测。CLI 另有一条独立规则：<code>mandatory</code> 项必须 100% 覆盖，不能被平均值掩盖；该规则只在 CLI 执行，浏览器 demo 不单独校验 <code>mandatory</code>。导出包含真实 Markdown 和可打印 HTML，缺失的企业证据保留“待人工补充”，不自动编造。</p>
+<h2>四、状态：由文件与确认实时计算</h2>
+<p><code>project.json</code> 保存的是项目事实，不是一条持久业务阶段链。当前实现没有持久化的 <code>FAILED</code>、<code>DRAFTING</code>、<code>EXPORTED</code> 阶段字段，也没有一个可以跨命令沿用的 <code>state</code> 枚举。<code>status</code> 每次重新读取来源、抽取、大纲、草稿和确认记录，按当前内容和哈希给出阶段与导出结论。</p>
+<p><code>status</code> 计算出的阶段文案包括：</p>
+<ul>
+<li>已初始化（待导入抽取）</li>
+<li>抽取已导入（待确认）</li>
+<li>抽取确认无效（需修复）</li>
+<li>抽取已确认（待导入大纲）</li>
+<li>大纲已导入（待确认）</li>
+<li>大纲确认无效（需修复）</li>
+<li>大纲已确认（待导入草稿）</li>
+<li>草稿无效（需重新导入）</li>
+<li>草稿就绪（可导出）</li>
+</ul>
+<p>判定顺序是：来源文件是否仍在且哈希未变 → 抽取文件能否解析且哈希等于导入时记录 → 抽取确认是否存在且绑定当前内容与来源 → 大纲文件是否有效且覆盖达标 → 大纲确认是否绑定当前大纲与当前抽取确认 → 草稿文件是否有效。任何一步失效，后续确认和导出都被阻断。</p>
+<h3>4.1 失败与 lastExport</h3>
+<p>命令失败不写“失败阶段”，而是以非零退出码结束：<code>0</code> 表示成功；<code>1</code> 表示业务校验或 IO 失败；<code>2</code> 表示参数/用法错误。失败后重跑修复即可，旧确认是否仍有效由下一次 <code>status</code> 重新计算。</p>
+<p><code>lastExport</code> 是审计记录，不是 <code>EXPORTED</code> 阶段。它记录导出时间、输出目录、文件名和来源/抽取/大纲/草稿四个哈希；<code>status</code> 会说明上次导出是否仍与当前状态一致。上游重导、确认变化或草稿重导都会清空 <code>lastExport</code>，避免把旧文件当成最新结果。</p>
+<h3>4.2 哪些内容会被清空</h3>
+<ul>
+<li><code>extraction</code> 重导：清空 <code>outline</code>、<code>drafts</code>、<code>lastExport</code>。</li>
+<li><code>outline</code> 重导：清空 <code>drafts</code>、<code>lastExport</code>。</li>
+<li><code>confirm-outline</code>：清空 <code>drafts</code>、<code>lastExport</code>，避免用旧草稿配新大纲。</li>
+<li><code>drafts</code> 重导：清空 <code>lastExport</code>。</li>
+</ul>
+<p>这些清空发生在写盘时，不依赖界面提示。CLI 不会“保留下游但标一个感叹号”，因为下游内容和上游哈希已经不再对应。</p>
+<h2>五、确认失效：对版本负责，而不是对按钮负责</h2>
+<p>确认必须绑定内容版本，但绑定层级要说准确：</p>
+<ul>
+<li><code>init</code> 记录来源文件字节的 SHA-256。</li>
+<li><code>extraction</code> 导入后记录规范化抽取 JSON 的哈希；<code>confirm-extraction</code> 记录同一个内容哈希、确认人、确认时间和来源哈希。</li>
+<li><code>outline</code> 导入后记录大纲自身的哈希；<code>confirm-outline</code> 记录大纲哈希、当前抽取确认的 <code>extractionHash</code>、确认人、时间与覆盖率。<strong>大纲导入本身不记录 parent hash；parent 绑定发生在确认时。</strong></li>
+<li><code>drafts</code> 导入后记录草稿自身的哈希；当前实现不在草稿对象里再存一份 <code>outline_hash</code>，导出时重新验证大纲确认与草稿哈希是否仍对应。</li>
+<li>章节是平铺数组，CLI 不生成也不校验 parent hash；父子层级如果出现在展示层，只是标题/排序约定，不是事实绑定。</li>
+</ul>
+<p>CLI 的具体失效规则：改招标文件、评分项、分值或 <code>mandatory</code>，抽取确认失效，已生成大纲和草稿不可再导出；改大纲结构、映射或字数，大纲确认失效，相关草稿不可再导出；草稿文件被编辑，草稿哈希失效。<code>export</code> 只接受与当前内容一致的确认，否则报错并提示先重新确认、再重跑受影响章节。界面不能只弹一个“已修改”提示，而要禁用导出、说明失效原因、列出需要重做的范围。</p>
+<p>这条规则解决一个真实风险：用户确认的是 100 分版本，后来把评分项改成 95 分，系统仍然导出旧确认。确认失效不是多加一道麻烦，而是防止“审的和交的不是同一份”。</p>
+<h3>5.1 前端 demo 的门禁与声明</h3>
+<p><code>demo.html</code> 的新建流程是“新建 4 步 → 抽取确认 → 大纲确认 → 模拟生成”。抽取页做分值合计、单项分值与来源校验；大纲页按评分权重计算加权覆盖率，低于 95% 时禁用大纲确认与模拟生成。浏览器端的覆盖门禁只有 95% 加权覆盖率，确认环节则校验抽取/大纲是否对应当前快照；它没有独立的 <code>mandatory</code> 覆盖规则，不会因某个 <code>mandatory</code> 项未被章节引用而单独阻断。<code>mandatory</code> 100% 全覆盖是 CLI 的规则，由 <code>confirm-outline</code> 在本地校验覆盖时执行。demo 的签名只用于浏览器内演示，不是安全机制；真实系统必须在服务端重复校验。</p>
+<p>删除上传文件、返回上一步或刷新页面后，页面级“演示模式 / 模拟数据”声明仍然保留，不随向导步骤丢失。demo 会把项目列表和成功/失败模式写入 <code>localStorage</code>（不可用时降级为内存）；未提交的向导临时输入不作为持久化承诺。不要把 demo 的 100 分示例当成 CLI 规则：示例固定 100 分只用于原型演示，CLI 按每个项目的 <code>totalScore</code> 核对抽取合计。</p>
+<h2>六、命令与验收</h2>
+<p>九个 CLI 命令的职责：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>输入</th>
+<th>作用</th>
+<th>失败时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>init</code></td>
+<td><code>--project --input --name --total</code></td>
+<td>建项目、存来源、记来源哈希</td>
+<td>非零退出，不覆盖非空目录</td>
+</tr>
+<tr>
+<td><code>extraction</code></td>
+<td><code>--project --file</code></td>
+<td>校验并导入抽取 JSON，记录自身哈希</td>
+<td>非零退出，清空下游仅在成功后发生</td>
+</tr>
+<tr>
+<td><code>confirm-extraction</code></td>
+<td><code>--project --reviewer</code></td>
+<td>记录内容哈希、确认人、来源哈希</td>
+<td>内容/来源不一致则拒绝</td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td><code>--project --file</code></td>
+<td>校验并导入平铺大纲，记录自身哈希</td>
+<td>无有效抽取确认则拒绝</td>
+</tr>
+<tr>
+<td><code>confirm-outline</code></td>
+<td><code>--project --reviewer</code></td>
+<td>绑定大纲哈希与抽取确认哈希，校验覆盖</td>
+<td>覆盖不足/mandatory 缺失则拒绝</td>
+</tr>
+<tr>
+<td><code>drafts</code></td>
+<td><code>--project --file</code></td>
+<td>校验章节一一对应，记录草稿哈希</td>
+<td>缺章、未知章、空文本则拒绝</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td><code>--project --out</code></td>
+<td>重验来源/抽取/大纲/草稿后导出 MD/HTML</td>
+<td>任一确认失效则阻断</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>--project</code></td>
+<td>实时计算阶段、覆盖、导出就绪与上次导出</td>
+<td>只读；项目损坏时非零退出</td>
+</tr>
+<tr>
+<td><code>demo</code></td>
+<td><code>--out</code></td>
+<td>用内置模拟样本走完整链路</td>
+<td>目录冲突时拒绝</td>
+</tr>
+</tbody></table>
+<h3>6.1 需求—验收追踪表</h3>
+<p>2026-11-14，Codex 对当前实现重新运行标准 CLI 测试，17 项通过；浏览器 smoke 在宿主 Edge 下运行，42 项通过。沙箱内 Edge 启动阻塞另行记录。390px 视口检查沿用历史记录。测试只证明确定性规则和演示交互，真实材料质量待评测。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>可执行验收</th>
+<th>本轮证据</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U1</td>
+<td>新建 4 步后进入抽取确认、大纲确认，再模拟生成</td>
+<td>按主路径走通；删除上传文件/刷新后演示声明仍在</td>
+<td>当前代码 + 2026-11-14 浏览器 42 项 smoke 通过</td>
+<td>已复验</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>抽取示例分值合计 100 才能确认；CLI 按项目总分核对</td>
+<td>demo 示例 100/100；CLI 用 <code>--total</code> 与 <code>items[].score</code> 合计比较</td>
+<td>demo 校验逻辑 + CLI <code>normalizeExtraction</code></td>
+<td>规则已实现</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>CLI 大纲加权覆盖 ≥95% 且 mandatory 全覆盖；浏览器 demo 只校验 ≥95% 加权覆盖</td>
+<td>40 分技术分、覆盖 38 分=95% 通过；低于 38 分阻断；CLI 另拒 mandatory 未覆盖</td>
+<td>合成夹具 + 2026-11-14 CLI 测试通过</td>
+<td>CLI 规则已实现；浏览器无独立 mandatory 规则</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>修改上游后确认失效</td>
+<td>改评分项/大纲后旧哈希不匹配，导出阻断</td>
+<td>2026-11-14 CLI 与浏览器上游修改用例通过</td>
+<td>已复验</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>九个 CLI 命令可串联</td>
+<td>init 到 export 全链路；失败可重试</td>
+<td>9 个命令实现 + 2026-11-14 CLI 17 项通过</td>
+<td>已复验</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>导出真实 Markdown 与可打印 HTML</td>
+<td>文件存在、内容含章节与待补充标记</td>
+<td><code>export</code> 渲染代码</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>本地运行，不调用模型、不联网、不做 PDF/OCR/飞书</td>
+<td>代码仅用 Node 内置模块；断网可复跑</td>
+<td>依赖检查（<code>node:fs/path/crypto/util</code>）</td>
+<td>边界确认</td>
+</tr>
+<tr>
+<td>U8</td>
+<td>390px 无页面级横向溢出</td>
+<td><strong>独立视口</strong>检查 <code>scrollWidth &lt;= clientWidth</code>；评分表允许容器内横向滚动</td>
+<td>既有 390px 检查记录；本轮未复跑</td>
+<td>待复跑</td>
+</tr>
+<tr>
+<td>U9</td>
+<td>CLI 按项目总分核对，不假定 100 分</td>
+<td>非 100 分项目可初始化；抽取合计不等于 <code>totalScore</code> 时拒绝</td>
+<td><code>init --total</code> + <code>normalizeExtraction</code></td>
+<td>已实现</td>
+</tr>
+</tbody></table>
+<p>这些验收证明“链路和规则成立”，不证明“生成质量达到客户可用”。U3 的 95% 是夹具上的规则验证，不是业务效果；2026-11-14，42 项浏览器 smoke 和 17 项 CLI 测试已重新通过。</p>
+<h2>七、评测与试点计划</h2>
+<p>评测分三层，不能混为一谈。</p>
+<p>L1 确定性测试：继续用 <code>node:test</code> 覆盖 schema、状态计算、哈希失效、去重加权、CLI 的 mandatory 规则、导出。合成夹具只证明规则，不证明真实文档的抽取质量。</p>
+<p>L2 离线金标：选 12–20 份脱敏招标文件，人工标注评分项、分值、mandatory 和来源页；匹配采用“金标条款语义匹配”，不是标题字符串相等。测抽取召回、分值合计一致率、大纲覆盖率、误报和漏报。此轮尚未执行，不能写“已达到”。</p>
+<p>L3 真实试点：3–5 个在投项目、8–12 名用户，观察从读文件到初稿评审的完整链路，记录耗时、人工改写、事实错误、成功率和成本。4–8 小时、98%、≤¥20 都是待验证目标；95% 只是覆盖率规则。耗时按每个项目的时间差计算，报中位数和 P90，不用“总耗时 ÷ 项目数”冒充中位数。具体口径、招募访谈与概念测试的分层、试点筛选门槛和 Go/NoGo 见 08。</p>
+<h2>八、30 秒 / 2 分钟 / 5 分钟讲述脚本</h2>
+<p><strong>30 秒。</strong> 我把一条能跑的 AI 标书工作流，推进成了一个可验收的本地 V1.1：AI 负责抽取、搭大纲、写章节，确定性 CLI 负责状态、两道哈希确认、95% 评分覆盖和导出。状态不是写死的阶段，而是每次按文件与确认实时计算；失败用非零退出码，<code>lastExport</code> 只做审计。它还不是生产系统，但把“生成”变成了可检查、可回退的交付链路。</p>
+<p><strong>2 分钟。</strong> 投标团队缺的不是更多文字，而是截标前一份敢拿去评审的初稿。V1.0 的 Coze 工作流能生成，但 URL 当 token、循环写死、长文截断、评分点漏抽，也没有人工门。V1.1 没有继续堆功能，而是拆职责：宿主 AI 做语义，Node CLI 做确定性控制。输入 TXT/MD，先抽评分项，按项目总分校验并确认；再按唯一评分 ID 生成平铺大纲，CLI 对加权覆盖不足 95% 或 mandatory 未覆盖直接阻断，浏览器 demo 只阻断加权覆盖不足 95%；确认后逐章生成，最后导出 Markdown 和可打印 HTML。两次确认绑定内容哈希，上游一改，下游自动失效，避免“确认的是 A，导出的是 B”。状态由 <code>status</code> 按文件和确认实时计算，没有持久化 FAILED/DRAFTING/EXPORTED；失败就是非零退出，<code>lastExport</code> 记录上次导出的四个哈希。验证上，仓库有 17 项 CLI <code>node:test</code> 和 42 项浏览器 smoke 的既有记录，390px 是独立视口检查；2026-11-14 已对当前实现复跑，CLI 17 项、浏览器 42 项均通过，390px 检查仍引用历史记录。合成夹具用 40 分总技术分、覆盖 38 分验证 95% 规则，但这不是客户效果。4–8 小时、98%、≤¥20 仍是待验证目标。</p>
+<p><strong>5 分钟。</strong> 我会分五段讲。</p>
+<p>第一段，问题。投标的难点不是写不出字，而是时间紧、评分点散、事实风险高。团队真正需要的是一份能评审的初稿，不是一篇看起来很长的文章。</p>
+<p>第二段，诊断。V1.0 工作流跑通过，但我逐节点看，发现写入参数、固定循环、单章字数和抽取上下文都有硬伤。这些只说明改造方向，不能说明线上已经修好。</p>
+<p>第三段，决策。我没有继续做“全能平台”，而是先做本地可控链路：只吃 TXT/MD，AI 通过 skill 做抽取、大纲和逐章草稿，CLI 管状态、契约、去重加权、确认和导出。PDF/OCR、Coze、飞书都明确不做，因为它们会把核心验证拖进集成细节。</p>
+<p>第四段，控制。两道确认都绑定哈希：抽取要过项目总分校验，CLI 要求大纲达到 95% 加权覆盖且 mandatory 全覆盖；浏览器 demo 只校验 95% 加权覆盖，不单独校验 mandatory。改任何上游，旧确认立即失效，导出被阻断。<code>status</code> 不沿用旧阶段，而是每次按文件与确认重新计算；失败用非零退出码，<code>lastExport</code> 只记录上次导出及其哈希。这样产品不是“点过确认”，而是“对版本负责”。</p>
+<p>第五段，证据与边界。仓库有 17 项 CLI <code>node:test</code>、42 项浏览器 smoke 的既有记录，390px 是独立视口检查；合成夹具验证了 40 分覆盖 38 分。2026-11-14 的复跑通过，原型仍是 mock，CLI 不调用模型、不联网，也不做 PDF/OCR/飞书；真实访谈、线上联调和规模化生成评测都还没做。所以这是一份可复现的工程与产品底稿，不是已经证明的商业结果。</p>
+<h2>九、现状边界</h2>
+<table>
+<thead>
+<tr>
+<th>边界</th>
+<th>当前事实</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文档版本</td>
+<td>原六份 Word/PDF 是 V1.0 基线；07/08 是 V1.1 增补；本文对当前实现优先</td>
+</tr>
+<tr>
+<td>原型</td>
+<td>demo.html 覆盖新建 4 步、抽取确认、大纲确认、模拟生成；门禁为 95% 加权覆盖与确认快照校验，无独立 mandatory 规则；仍是完全 mock，未接本地 CLI/扣子/飞书</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td>本地 Node 实现，九个命令可用；不调用模型、不联网，不做自动 PDF/OCR/飞书</td>
+</tr>
+<tr>
+<td>CLI 状态</td>
+<td><code>status</code> 按文件与确认实时计算；无持久化 FAILED/DRAFTING/EXPORTED；失败非零退出；<code>lastExport</code> 是审计记录</td>
+</tr>
+<tr>
+<td>章节结构</td>
+<td>大纲输入是平铺 <code>chapters[]</code>；不存 parent hash，不虚构父子绑定</td>
+</tr>
+<tr>
+<td>skill</td>
+<td>负责指导宿主 AI 抽取、搭大纲、写 draft；缺失企业证据待人工补充，不能判断全部事实真伪</td>
+</tr>
+<tr>
+<td>测试</td>
+<td>2026-11-14 标准 CLI 17 项、浏览器 42 项通过；390px 沿用历史独立视口记录</td>
+</tr>
+<tr>
+<td>覆盖规则</td>
+<td>95% 是唯一评分 ID 去重加权规则，不是质量实测；mandatory 必须 100% 全覆盖是 CLI 规则，浏览器 demo 未实现独立 mandatory 门禁</td>
+</tr>
+<tr>
+<td>示例分值</td>
+<td>demo 的 100 分只是原型示例；CLI 按 <code>init --total</code> 的项目总分核对</td>
+</tr>
+<tr>
+<td>合成夹具</td>
+<td>40 分总技术分、38 分覆盖=95%；仅证明规则，不是客户/业务效果数据</td>
+</tr>
+<tr>
+<td>未验证</td>
+<td>4–8h、98%、≤¥20 均为目标/假设；未做真实访谈、线上联调、大规模生成评测</td>
+</tr>
+<tr>
+<td>原工作流</td>
+<td>工作流包原样保留；URL→token、loopCount 10、2 万字、分块抽取仅为诊断与改造方向，不能表述为线上已修</td>
+</tr>
+<tr>
+<td>V2 修复</td>
+<td>见 <code>source/workflow/V2-REMEDIATION.md</code>；逐项引用原 YAML，明确待联调</td>
+</tr>
+<tr>
+<td>在线资料</td>
+<td>在线飞书链接本次读取失败；本轮以本地七份提示词为依据，在线版本未复核</td>
+</tr>
+</tbody></table>
+<p>这些边界不是免责声明，而是下一轮验证清单：先补真实文档金标，再做小样本试点，最后才讨论线上化和规模化。</p>
+</main></body></html>

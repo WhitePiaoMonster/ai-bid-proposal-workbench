@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "id": "S1",
+      "title": "需求理解与响应",
+      "score": 20,
+      "criteria": "对招标需求理解准确，响应完整，无负偏离。",
+      "evidence": "【待人工补充】",
+      "source": "§1 项目背景与需求",
+      "mandatory": true
+    },
+    {
+      "id": "S2",
+      "title": "总体技术方案",
+      "score": 30,
+      "criteria": "总体架构、技术路线与关键取舍合理，具备可实施性。",
+      "evidence": "【待人工补充】",
+      "source": "§2 总体技术要求",
+      "mandatory": true
+    },
+    {
+      "id": "S3",
+      "title": "关键功能设计",
+      "score": 25,
+      "criteria": "核心功能覆盖完整，评分点响应清晰，异常处理明确。",
+      "evidence": "【待人工补充】",
+      "source": "§3 功能要求",
+      "mandatory": false
+    },
+    {
+      "id": "S4",
+      "title": "实施与项目管理",
+      "score": 15,
+      "criteria": "实施阶段、里程碑、质量保障与沟通机制可落地。",
+      "evidence": "【待人工补充】",
+      "source": "§4 实施与项目管理要求",
+      "mandatory": true
+    },
+    {
+      "id": "S5",
+      "title": "服务与持续保障",
+      "score": 10,
+      "criteria": "服务响应、知识转移与持续改进安排合理。",
+      "evidence": "【待人工补充】",
+      "source": "§5 服务与保障要求",
+      "mandatory": false
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "release_version": "1.1.1",
+  "date": "2026-11-14",
+  "git_commit": null,
+  "revision_type": "file-sha256-manifest",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 94,
+      "sha256": "4adb53a2d5c45c488221ce803cd0571d4b668ef1a60b2afaa462b651d2f8d00f"
+    },
+    {
+      "path": "assets/workflow-coze.png",
+      "bytes": 197500,
+      "sha256": "f56e7763d3b6839609892f8240fea58b311622f4e240c6eeffcd7eb56b245457"
+    },
+    {
+      "path": "demo.html",
+      "bytes": 104000,
+      "sha256": "298607f3cbfc4ea16d153096c3cc9734cc523fcf03c82a315da19471bd3eedf2"
+    },
+    {
+      "path": "docs/01-requirements.docx",
+      "bytes": 32237,
+      "sha256": "5b772f86867ddde6d64e2fc4f9d16634236fc863b52e18c34b053606ed68cd90"
+    },
+    {
+      "path": "docs/01-requirements.pdf",
+      "bytes": 643610,
+      "sha256": "ee48e25d15aff8f3bff1d6241420b534c6a45ecba86ea34768201f5daca27538"
+    },
+    {
+      "path": "docs/02-solution-design.docx",
+      "bytes": 36633,
+      "sha256": "949bb99107913aae462a1bf269977939bbfb9eb5e18bc5b14f20ab60443e1158"
+    },
+    {
+      "path": "docs/02-solution-design.pdf",
+      "bytes": 789270,
+      "sha256": "99928978f529d1e3d4effac8442ebd7f831a30665a24800f9382a07e9a594044"
+    },
+    {
+      "path": "docs/03-prd.docx",
+      "bytes": 31890,
+      "sha256": "1e34624e1552220e1576569f686eeee248b514d38a8560dea853c574df33e702"
+    },
+    {
+      "path": "docs/03-prd.pdf",
+      "bytes": 640610,
+      "sha256": "2ebb0cc6c346a4d4b3eb0768a99aa0b29dd7ea765e4dc7568b9b130f63e59e98"
+    },
+    {
+      "path": "docs/04-workflow-diagnosis.docx",
+      "bytes": 232241,
+      "sha256": "8532c08557779f6778c3fdbe5000c269c20d15619f82e341026eabe1f4e08efa"
+    },
+    {
+      "path": "docs/04-workflow-diagnosis.pdf",
+      "bytes": 915340,
+      "sha256": "b63e907a70e06b35db009cbb8f12eda95c6f8891d77f375079e50590f3e94351"
+    },
+    {
+      "path": "docs/05-prompt-engineering.docx",
+      "bytes": 28558,
+      "sha256": "bb714827466a1a14c09caf9dc6e1be70a4a65e3ee6bace1eb47b30d3b8173465"
+    },
+    {
+      "path": "docs/05-prompt-engineering.pdf",
+      "bytes": 626732,
+      "sha256": "eb12079543e77d2395428e30c9611132abd4bda3329d1ed3284b71502aa51fd8"
+    },
+    {
+      "path": "docs/06-interview-story.docx",
+      "bytes": 24238,
+      "sha256": "2986d5c1a62f837d786358ccff368d558d7777f32e055f107ae1980c33beca30"
+    },
+    {
+      "path": "docs/06-interview-story.pdf",
+      "bytes": 414127,
+      "sha256": "f1a43b04ca0878a01ff5a96e72cc020e3d87168d32c7c53c84da2b87a8f344a8"
+    },
+    {
+      "path": "docs/07-delivery-update.html",
+      "bytes": 25941,
+      "sha256": "79559374436109bc1a7ee018acfb7424a221564f26c65737618ad5e49a69d90a"
+    },
+    {
+      "path": "docs/07-delivery-update.pdf",
+      "bytes": 368837,
+      "sha256": "694a5a3e43a3886982a9d74488b00b71c9ae0c33072c0681525efe6779a8d868"
+    },
+    {
+      "path": "docs/08-user-research-plan.html",
+      "bytes": 21676,
+      "sha256": "50261c7c4d63ad2d13114cdc88ee38bec36b523aea5f394d14115ed9f19aaf88"
+    },
+    {
+      "path": "docs/08-user-research-plan.pdf",
+      "bytes": 382052,
+      "sha256": "ad485828c15d2c509782403f6d3810e7ec1f6e636ef83a34b8ba4697715d3bef"
+    },
+    {
+      "path": "evaluation/gold-template.json",
+      "bytes": 508,
+      "sha256": "f0510d11ff5a20a83d7e44628f32af2db283721ea0e3859e51f6a7633b69da86"
+    },
+    {
+      "path": "evaluation/intake-template.json",
+      "bytes": 353,
+      "sha256": "f64b229d1f9154459598519bf837a2006c637737bfba89d9f3f5dc04981b4da4"
+    },
+    {
+      "path": "evaluation/README.md",
+      "bytes": 3846,
+      "sha256": "b5b382c7e076941068ae20135b99fb7ec0cc86ebd60eb04410f05822b6698fb6"
+    },
+    {
+      "path": "index.html",
+      "bytes": 71561,
+      "sha256": "e1b6b2fd871e2d7cc1080ae23a34dff13a8daf0d49f938510117386db6f27b9a"
+    },
+    {
+      "path": "portfolio.pdf",
+      "bytes": 2036943,
+      "sha256": "8866d440734e0cfb8db4064bcf595f4899462678e269f1032ef2144f713f0042"
+    },
+    {
+      "path": "prompts/01-deepseek-simulation.md",
+      "bytes": 8596,
+      "sha256": "f83530db44412ad362af2e50bbe0fe436593f998ca9a7b24dbd464a7d27ecde6"
+    },
+    {
+      "path": "prompts/02-workflow-extract.md",
+      "bytes": 548,
+      "sha256": "495a4a5eb049dc7e010564cd1d47a891969d241348cfd765b71fe834a3586a08"
+    },
+    {
+      "path": "prompts/03-workflow-outline-l1.md",
+      "bytes": 508,
+      "sha256": "fc87e6620e0bca1807808051f1e3dc37c34b9d11ce92d57eab96c385ab0c015e"
+    },
+    {
+      "path": "prompts/04-workflow-outline-l2.md",
+      "bytes": 642,
+      "sha256": "4e2f9daa96c8d86fcfc39a105ae02b1246b85d234853f92c79a58ec18a504569"
+    },
+    {
+      "path": "prompts/05-workflow-expand.md",
+      "bytes": 1232,
+      "sha256": "4d6d6bf4ae41648df07fb0639e580a404b06fd863dbf65259bbb738c0ee7fa6d"
+    },
+    {
+      "path": "prompts/06-vibe-coding-product.md",
+      "bytes": 11134,
+      "sha256": "6a8fe0c510045ab50aa173b55f8202b800eaad2724fc06e60692fe4fbcae1c64"
+    },
+    {
+      "path": "prompts/07-vibe-coding-safety.md",
+      "bytes": 484,
+      "sha256": "085d327b28974225daf618dde00883f840db52dcb5985aca08b3e1f18db34705"
+    },
+    {
+      "path": "prompts/README.md",
+      "bytes": 990,
+      "sha256": "81270dc15aa80b7083b236647fc6ccce7e5f4740245f9e337e0303c9c9443064"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4087,
+      "sha256": "9ffe23650e710607ecc82040b9eeb7d19156d351c58a58a80c6e756cf07ab001"
+    },
+    {
+      "path": "samples/local-workflow/demo-project/drafts.json",
+      "bytes": 2401,
+      "sha256": "b44a5a106c9826f24f8f0fc4adc2bcf36213cba93e6ea1dc0cc95f57179eee5c"
+    },
+    {
+      "path": "samples/local-workflow/demo-project/extraction.json",
+      "bytes": 1457,
+      "sha256": "3ad8af523caef826609bf25f5edc6d51dedbb8222ab1dac4b02b3b993be7d3e6"
+    },
+    {
+      "path": "samples/local-workflow/demo-project/outline.json",
+      "bytes": 784,
+      "sha256": "25959907ef71bd16cda31e8f58cb58b7d99c767e5687ca6b6890b549c762ffc0"
+    },
+    {
+      "path": "samples/local-workflow/demo-project/project.json",
+      "bytes": 2351,
+      "sha256": "80d149ecc2858aa62a578b45611d812a27ae50d061490b9393e847989fdbe733"
+    },
+    {
+      "path": "samples/local-workflow/demo-project/source/source.txt",
+      "bytes": 1227,
+      "sha256": "7c65e2f99b8a27993a8f9d7639fbe7833e1be6558e906f6a4c878757a66c7adb"
+    },
+    {
+      "path": "samples/local-workflow/demo-proposal.html",
+      "bytes": 8756,
+      "sha256": "cab4ffefb1554765eeb25efa7d15b65f91c06a03a2c412780a10a3bf0b8411c8"
+    },
+    {
+      "path": "samples/local-workflow/demo-proposal.md",
+      "bytes": 5175,
+      "sha256": "6554cfde1f5843b6809e38ef801f7269f24e8f5f05378f56acf70e164a63b27e"
+    },
+    {
+      "path": "skills/bid-proposal-local/references/schema.md",
+      "bytes": 12471,
+      "sha256": "6fe32c68eba9a041aacd09a79f4bfdadee8d0dc4f8997b39363ea6e8a3c43354"
+    },
+    {
+      "path": "skills/bid-proposal-local/references/workflow-mapping.md",
+      "bytes": 7976,
+      "sha256": "7f980c3b98c17a73f0a4acbba08ad94c1c832f86ea75d1105bf8f4230db30f51"
+    },
+    {
+      "path": "skills/bid-proposal-local/scripts/bid-tool.mjs",
+      "bytes": 58038,
+      "sha256": "5010d27049d2012484f7d00abfce55b7aa732011423f3d6c1b6be97ac1271054"
+    },
+    {
+      "path": "skills/bid-proposal-local/SKILL.md",
+      "bytes": 5094,
+      "sha256": "e251e8c2e0477e4204e7ce40705480e6b37cef81c3a5b4af1901ea59a4005699"
+    },
+    {
+      "path": "skills/bid-proposal-local/tests/bid-tool.test.mjs",
+      "bytes": 28989,
+      "sha256": "23c014a528a422b2ae4196bc4f6c3897b705d8c9deb9fb7f0dff4287d405f876"
+    },
+    {
+      "path": "source/assets/workflow-coze.png",
+      "bytes": 197500,
+      "sha256": "f56e7763d3b6839609892f8240fea58b311622f4e240c6eeffcd7eb56b245457"
+    },
+    {
+      "path": "source/markdown/01-requirements.md",
+      "bytes": 23460,
+      "sha256": "f6cc7edce5a5cfd351eab871bcc95827954702565dad21d0a40d1121b73f0ed4"
+    },
+    {
+      "path": "source/markdown/02-solution-design.md",
+      "bytes": 26676,
+      "sha256": "6b3415168ab8bfdb39622ddc84c5d682a41ce45ccca89ef7132d8fa68cb524ea"
+    },
+    {
+      "path": "source/markdown/03-prd.md",
+      "bytes": 29203,
+      "sha256": "36aa9c33363623cb5263c8173d499d60db879320dc9581eec39402320e5dcf5c"
+    },
+    {
+      "path": "source/markdown/04-workflow-diagnosis.md",
+      "bytes": 30648,
+      "sha256": "e6609680354c5a74202d7879607a78720bf8f25c21c9b64b5d891bfcff58e3fd"
+    },
+    {
+      "path": "source/markdown/05-prompt-engineering.md",
+      "bytes": 19475,
+      "sha256": "80d94f9d1a5b2a50c8c3f331820c6c57e64b51b72f77ff1700c99e0139c540b8"
+    },
+    {
+      "path": "source/markdown/06-interview-story.md",
+      "bytes": 19837,
+      "sha256": "671f8f669871663a312b8c527148a05362d517fd236a35cf18e5a13de00f1e7f"
+    },
+    {
+      "path": "source/markdown/07-delivery-update.md",
+      "bytes": 20734,
+      "sha256": "cfad40fd10ece4e9b191a1dd2d727e0aa63ca502ee8e9fdc728c29084ddf0aa4"
+    },
+    {
+      "path": "source/markdown/08-user-research-plan.md",
+      "bytes": 16681,
+      "sha256": "ef91601394a9583a0f6fb7bf5fc35e8a26065d8586e138c471e76fdf7a7aacd4"
+    },
+    {
+      "path": "source/package.json",
+      "bytes": 445,
+      "sha256": "82088b06a50e318467f2a8ae6c52afc28a35f74ca3a5fdd2603371f94567a0a1"
+    },
+    {
+      "path": "source/README.md",
+      "bytes": 2994,
+      "sha256": "eb23bbc27d36a4ceea8f305e67e83c08f02285ed73b6dcba2c1debdba288b8c1"
+    },
+    {
+      "path": "source/scripts/build-docs.js",
+      "bytes": 1597,
+      "sha256": "a20675087d33c72f860e1a4df4c8227743e471223e837607c0c4f3f360bd26a5"
+    },
+    {
+      "path": "source/scripts/demo-smoke.js",
+      "bytes": 18333,
+      "sha256": "708bf1173a207bfe8d40809573e14287233fdc2011424749623df8e5e91edb6e"
+    },
+    {
+      "path": "source/scripts/md2docx.js",
+      "bytes": 17383,
+      "sha256": "0fd20edd7f0a250381e25b1f88b47d334ad889e4fbb620e78caf160ab6ba6006"
+    },
+    {
+      "path": "source/scripts/verify-links.js",
+      "bytes": 1734,
+      "sha256": "a3f0ac76589e586ea34630db7fe1bcb3c3112ca745bae2e5b059e5e40409462f"
+    },
+    {
+      "path": "source/scripts/verify-release.js",
+      "bytes": 12698,
+      "sha256": "641640fd5f39b1089a46a749c2e40a77f437e258347c915b66cc225c097fd095"
+    },
+    {
+      "path": "source/scripts/xdamage_stub.c",
+      "bytes": 651,
+      "sha256": "fc792390e3e9ccad750bc7ffab6db162eb47369b56aebeee14be120353e488c3"
+    },
+    {
+      "path": "source/workflow/biaoshu_write_11-draft.yaml",
+      "bytes": 32256,
+      "sha256": "e75b76631f4a9cf2cfb5287e0144e58c8fa1d68f9ca03371a2d6e75d2aa9f8dd"
+    },
+    {
+      "path": "source/workflow/MANIFEST.yml",
+      "bytes": 403,
+      "sha256": "74f0ad4d7ce55ebf5aead6dcd276920d73e63e778cdfcf7df58c7f2977c578a7"
+    },
+    {
+      "path": "source/workflow/V2-REMEDIATION.md",
+      "bytes": 17613,
+      "sha256": "45185038272dc814414587eb3ec3cc55ce0b4df2726aaa54ba39ec774f8bf424"
+    },
+    {
+      "path": "verification-summary.json",
+      "bytes": 2090,
+      "sha256": "a1f078ae72c926923a9c5cc622e6c433ec590e6e7abcc4bce421de11cc536541"
+    }
+  ]
+}

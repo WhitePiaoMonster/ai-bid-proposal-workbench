@@ -1,0 +1,20 @@
+{
+  "sample_id": null,
+  "source_sha256": null,
+  "model_version": null,
+  "skill_version": null,
+  "reviewers": [],
+  "adjudicator": null,
+  "items": [],
+  "draft_fact_checks": [],
+  "metrics": {
+    "clause_recall": null,
+    "mandatory_miss": null,
+    "source_correctness": null,
+    "unsupported_facts": null,
+    "rewrite_duration_ms": null
+  },
+  "status": "unannotated",
+  "final_use": null,
+  "template_notice": "空模板：items 为空、metrics 全为 null，不能作为评测通过数据。"
+}

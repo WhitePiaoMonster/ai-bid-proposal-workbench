@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演示项目：某单位技术方案（模拟） · 技术方案</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f5; color: #1b2430; font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif; line-height: 1.75; }
+main { max-width: 980px; margin: 0 auto; padding: 36px 44px 56px; background: #ffffff; }
+h1 { margin: 18px 0 20px; font-size: 30px; line-height: 1.35; }
+h2 { margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #d9e0e8; font-size: 22px; }
+h3 { margin: 0 0 10px; font-size: 18px; }
+.banner { padding: 14px 16px; border: 1px solid #b9c6d6; border-left: 5px solid #34557a; background: #f4f7fb; font-size: 13px; }
+.banner.demo { border-color: #d8b25a; border-left-color: #b8860b; background: #fff8e1; color: #4d3a00; }
+.meta { margin: 0 0 12px; padding: 12px 16px; border: 1px solid #e0e5ec; background: #fafbfd; }
+.meta-row { display: flex; gap: 12px; padding: 3px 0; font-size: 13px; }
+.meta-row dt { flex: 0 0 88px; color: #56657a; font-weight: 600; }
+.meta-row dd { margin: 0; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border: 1px solid #cdd6e1; padding: 7px 8px; text-align: left; vertical-align: top; }
+th { background: #eef2f7; }
+td.num { text-align: right; white-space: nowrap; }
+.chapter { margin: 0 0 30px; }
+.chapter-meta { margin: 0 0 12px; color: #4f5d70; font-size: 13px; }
+.chapter-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid #d9e0e8; color: #56657a; font-size: 12px; }
+@media print {
+  @page { size: A4; margin: 18mm; }
+  body { background: #ffffff; font-size: 11pt; }
+  main { max-width: none; margin: 0; padding: 0; }
+  .banner { border: 1px solid #444444; background: #f2f2f2; color: #111111; }
+  .banner.demo { border: 2px solid #8a6d1a; background: #fff6d6; color: #3d2e00; }
+  .meta { background: #ffffff; }
+  h2 { break-after: avoid; page-break-after: avoid; }
+  h3 { break-after: avoid; page-break-after: avoid; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  .chapter { break-inside: auto; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="banner demo"><strong>演示模式（模拟数据）</strong>：本文件由内置模拟样本生成，仅用于演示本地 CLI 流程；确认记录为模拟，不是真人审核，内容不代表真实企业资料。</div>
+<h1>演示项目：某单位技术方案（模拟）</h1>
+<dl class="meta">
+<div class="meta-row"><dt>项目总分</dt><dd>100</dd></div>
+<div class="meta-row"><dt>来源文件</dt><dd>demo-source.md（SHA256：7c65e2f99b8a27993a8f9d7639fbe7833e1be6558e906f6a4c878757a66c7adb）</dd></div>
+<div class="meta-row"><dt>抽取确认</dt><dd>模拟确认（演示模式，非真人审核） · 2026-11-08T14:21:35.757Z</dd></div>
+<div class="meta-row"><dt>大纲确认</dt><dd>模拟确认（演示模式，非真人审核） · 2026-11-08T14:21:35.788Z</dd></div>
+<div class="meta-row"><dt>加权覆盖率</dt><dd>100%（覆盖 100 / 100 分，按唯一评分项 ID 去重）</dd></div>
+<div class="meta-row"><dt>mandatory</dt><dd>全部覆盖</dd></div>
+<div class="meta-row"><dt>正文章节</dt><dd>5 章</dd></div>
+<div class="meta-row"><dt>导出时间</dt><dd>2026-11-08T14:21:35.830Z</dd></div>
+</dl>
+</header>
+<section>
+<h2>评分响应矩阵</h2>
+<table>
+<thead><tr><th>评分项 ID</th><th>标题</th><th>分值</th><th>评分标准</th><th>来源</th><th>响应章节</th><th>证据 / 待补充</th></tr></thead>
+<tbody>
+<tr><td>S1</td><td>需求理解与响应</td><td class="num">20</td><td>对招标需求理解准确，响应完整，无负偏离。</td><td>§1 项目背景与需求</td><td>C1 需求理解与总体响应<br>C2 总体技术方案</td><td>【待人工补充】</td></tr>
+<tr><td>S2</td><td>总体技术方案</td><td class="num">30</td><td>总体架构、技术路线与关键取舍合理，具备可实施性。</td><td>§2 总体技术要求</td><td>C2 总体技术方案<br>C3 关键功能与评分点设计</td><td>【待人工补充】</td></tr>
+<tr><td>S3</td><td>关键功能设计</td><td class="num">25</td><td>核心功能覆盖完整，评分点响应清晰，异常处理明确。</td><td>§3 功能要求</td><td>C3 关键功能与评分点设计</td><td>【待人工补充】</td></tr>
+<tr><td>S4</td><td>实施与项目管理</td><td class="num">15</td><td>实施阶段、里程碑、质量保障与沟通机制可落地。</td><td>§4 实施与项目管理要求</td><td>C4 实施计划与项目管理</td><td>【待人工补充】</td></tr>
+<tr><td>S5</td><td>服务与持续保障</td><td class="num">10</td><td>服务响应、知识转移与持续改进安排合理。</td><td>§5 服务与保障要求</td><td>C5 售后与持续服务</td><td>【待人工补充】</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>技术方案正文</h2>
+<section class="chapter">
+<h2>C1 需求理解与总体响应</h2>
+<p class="chapter-meta">对应评分项：S1 需求理解与响应 ｜ 目标字数：1500 ｜ 来源：§1 项目背景与需求</p>
+<div class="chapter-text">【模拟内容】本方案面向演示项目，逐条响应招标文件中的需求。
+
+- 需求理解：以招标文件 §1 的业务背景和响应范围为准，先建立评分项与章节的对应关系。[来源 §1]
+- 响应原则：不出现负偏离；无法从材料中确认的内容保留【待人工补充】，不以演示样例冒充企业事实。[来源 §1]
+- 后续动作：由人工核验需求边界与响应完整性。</div>
+</section>
+<section class="chapter">
+<h2>C2 总体技术方案</h2>
+<p class="chapter-meta">对应评分项：S1 需求理解与响应、S2 总体技术方案 ｜ 目标字数：3000 ｜ 来源：§1 项目背景与需求；§2 总体技术要求</p>
+<div class="chapter-text">【模拟内容】总体技术方案按“需求—能力—证据”的顺序组织，确保每个评分点都有章节承接。
+
+- 总体架构：围绕业务目标拆分展示层、业务层与支撑层，说明边界与依赖。[来源 §2]
+- 技术路线：优先选择可验证、可运维的实现方式，关键取舍记录假设与风险。[来源 §2]
+- 风险控制：对集成、数据与进度风险设置检查点。【待人工补充：真实技术栈与约束】</div>
+</section>
+<section class="chapter">
+<h2>C3 关键功能与评分点设计</h2>
+<p class="chapter-meta">对应评分项：S2 总体技术方案、S3 关键功能设计 ｜ 目标字数：3500 ｜ 来源：§2 总体技术要求；§3 功能要求</p>
+<div class="chapter-text">【模拟内容】关键功能按评分项拆分，逐项说明响应方式、验收口径与异常处理。
+
+- 功能覆盖：以 §3 的功能要求为基线，建立功能清单与评分项映射。[来源 §3]
+- 评分点响应：每个评分点对应明确章节，避免同一评分项重复计分。[来源 §3]
+- 异常处理：记录输入异常、权限异常与流程中断的处理方式。【待人工补充：真实功能清单】</div>
+</section>
+<section class="chapter">
+<h2>C4 实施计划与项目管理</h2>
+<p class="chapter-meta">对应评分项：S4 实施与项目管理 ｜ 目标字数：2000 ｜ 来源：§4 实施与项目管理要求</p>
+<div class="chapter-text">【模拟内容】实施计划按阶段、里程碑和质量门组织。
+
+- 阶段划分：启动、设计、实现、试运行与移交，每阶段设置可检查的交付物。[来源 §4]
+- 质量保障：通过评审、测试与问题闭环控制交付质量。[来源 §4]
+- 沟通机制：固定例会与风险升级路径并行。【待人工补充：真实团队与排期】</div>
+</section>
+<section class="chapter">
+<h2>C5 售后与持续服务</h2>
+<p class="chapter-meta">对应评分项：S5 服务与持续保障 ｜ 目标字数：1000 ｜ 来源：§5 服务与保障要求</p>
+<div class="chapter-text">【模拟内容】服务保障聚焦响应机制、知识转移与持续改进。
+
+- 服务响应：按问题级别记录受理、处理与回访过程。[来源 §5]
+- 知识转移：交付文档、培训与常见问题清单，降低后续运维成本。[来源 §5]
+- 持续改进：定期复盘问题与需求变化。【待人工补充：真实服务承诺与人员】</div>
+</section>
+</section>
+<footer>本文件为模拟演示输出，不是真实投标文件，也不代表任何真实企业、案例、人员或资质。</footer>
+</main>
+</body>
+</html>

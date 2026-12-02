@@ -1,0 +1,12 @@
+# 统一文本换行，避免 Windows 开发与 Ubuntu CI 产生无意义差异
+* text=auto eol=lf
+
+# 二进制交付物
+*.docx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.zip binary

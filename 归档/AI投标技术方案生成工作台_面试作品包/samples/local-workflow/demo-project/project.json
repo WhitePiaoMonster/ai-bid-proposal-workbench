@@ -1,0 +1,61 @@
+{
+  "kind": "bid-proposal-local/project",
+  "version": 1,
+  "name": "演示项目：某单位技术方案（模拟）",
+  "mode": "demo",
+  "totalScore": 100,
+  "createdAt": "2026-11-08T14:21:35.730Z",
+  "updatedAt": "2026-11-08T14:21:35.834Z",
+  "source": {
+    "file": "source/source.txt",
+    "originalName": "demo-source.md",
+    "sha256": "7c65e2f99b8a27993a8f9d7639fbe7833e1be6558e906f6a4c878757a66c7adb",
+    "bytes": 1227
+  },
+  "extraction": {
+    "file": "extraction.json",
+    "hash": "b19f85de0f3a0c31091e942f2615765fbf41ba42cf40d8e57ab3a507bb8ff710",
+    "importedAt": "2026-11-08T14:21:35.741Z",
+    "confirmation": {
+      "hash": "b19f85de0f3a0c31091e942f2615765fbf41ba42cf40d8e57ab3a507bb8ff710",
+      "reviewer": "模拟确认（演示模式，非真人审核）",
+      "confirmedAt": "2026-11-08T14:21:35.757Z",
+      "sourceHash": "7c65e2f99b8a27993a8f9d7639fbe7833e1be6558e906f6a4c878757a66c7adb"
+    }
+  },
+  "outline": {
+    "file": "outline.json",
+    "hash": "e2b45545163f23a44c3cc4d2b6d48b9b991c72339f631865b4ba9065a1cbd443",
+    "importedAt": "2026-11-08T14:21:35.771Z",
+    "confirmation": {
+      "hash": "e2b45545163f23a44c3cc4d2b6d48b9b991c72339f631865b4ba9065a1cbd443",
+      "extractionHash": "b19f85de0f3a0c31091e942f2615765fbf41ba42cf40d8e57ab3a507bb8ff710",
+      "reviewer": "模拟确认（演示模式，非真人审核）",
+      "confirmedAt": "2026-11-08T14:21:35.788Z",
+      "coverage": {
+        "numerator": 100,
+        "denominator": 100,
+        "percent": "100%"
+      }
+    }
+  },
+  "drafts": {
+    "file": "drafts.json",
+    "hash": "47b189b4bd870a6b907ba9390bd81c28bddbf2a8fab3fbd4a77fe94716e08c86",
+    "importedAt": "2026-11-08T14:21:35.808Z"
+  },
+  "lastExport": {
+    "at": "2026-11-08T14:21:35.830Z",
+    "dir": "D:\\Ai-workspace\\AI 投标技术方案生成工作台\\AI投标技术方案生成工作台_面试作品包\\samples\\local-workflow",
+    "files": [
+      "demo-proposal.md",
+      "demo-proposal.html"
+    ],
+    "hashes": {
+      "source": "7c65e2f99b8a27993a8f9d7639fbe7833e1be6558e906f6a4c878757a66c7adb",
+      "extraction": "b19f85de0f3a0c31091e942f2615765fbf41ba42cf40d8e57ab3a507bb8ff710",
+      "outline": "e2b45545163f23a44c3cc4d2b6d48b9b991c72339f631865b4ba9065a1cbd443",
+      "drafts": "47b189b4bd870a6b907ba9390bd81c28bddbf2a8fab3fbd4a77fe94716e08c86"
+    }
+  }
+}

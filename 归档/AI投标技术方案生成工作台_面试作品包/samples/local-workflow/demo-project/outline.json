@@ -1,0 +1,46 @@
+{
+  "chapters": [
+    {
+      "id": "C1",
+      "title": "需求理解与总体响应",
+      "scoring_refs": [
+        "S1"
+      ],
+      "word_budget": 1500
+    },
+    {
+      "id": "C2",
+      "title": "总体技术方案",
+      "scoring_refs": [
+        "S1",
+        "S2"
+      ],
+      "word_budget": 3000
+    },
+    {
+      "id": "C3",
+      "title": "关键功能与评分点设计",
+      "scoring_refs": [
+        "S2",
+        "S3"
+      ],
+      "word_budget": 3500
+    },
+    {
+      "id": "C4",
+      "title": "实施计划与项目管理",
+      "scoring_refs": [
+        "S4"
+      ],
+      "word_budget": 2000
+    },
+    {
+      "id": "C5",
+      "title": "售后与持续服务",
+      "scoring_refs": [
+        "S5"
+      ],
+      "word_budget": 1000
+    }
+  ]
+}

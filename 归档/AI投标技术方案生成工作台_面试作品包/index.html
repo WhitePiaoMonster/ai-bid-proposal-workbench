@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 投标技术方案生成工作台 · AI 产品经理作品集</title>
+<meta name="description" content="把 200 页招标文件，变成一份可评审的初稿。AI 投标技术方案生成工作台——评分驱动、证据优先、人在环路。">
+<style>
+:root{
+  --paper:#EFF1EC;
+  --surface:#FAFAF5;
+  --surface-2:#F4F5EF;
+  --ink:#122A38;
+  --ink-soft:#3E5560;
+  --muted:#718086;
+  --line:#CDD5D4;
+  --line-soft:#E0E5E2;
+  --red:#A63B2D;
+  --red-soft:#F3E4E0;
+  --gold:#C59A3F;
+  --gold-soft:#F5EBD4;
+  --green:#2E6B4F;
+  --green-soft:#E3EFE8;
+  --blue:#1B4D68;
+  --blue-soft:#E3ECF0;
+  --serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,serif;
+  --sans:"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:var(--paper);
+  font-family:var(--sans);font-size:16px;line-height:1.75;
+  background-image:
+    linear-gradient(rgba(18,42,56,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(18,42,56,.028) 1px,transparent 1px);
+  background-size:32px 32px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--gold-soft);color:var(--ink)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.serif{font-family:var(--serif)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* top progress */
+#scroll-line{position:fixed;top:0;left:0;height:2px;background:var(--red);width:0;z-index:100}
+
+/* nav */
+.nav{
+  position:sticky;top:0;z-index:90;background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:var(--wrap);margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;letter-spacing:.02em;white-space:nowrap}
+.brand-mark{
+  font-family:var(--serif);font-size:15px;color:var(--surface);background:var(--ink);
+  padding:4px 7px;line-height:1;letter-spacing:.12em;
+}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:13px;color:var(--ink-soft)}
+.nav-links a{position:relative;padding:4px 0}
+.nav-links a:hover{color:var(--red)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--red);transition:width .2s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-size:13px;border:1px solid var(--ink);padding:7px 14px;background:var(--ink);color:var(--surface);
+  transition:background .2s,color .2s;
+}
+.nav-cta:hover{background:var(--red);border-color:var(--red)}
+
+/* hero */
+.hero{position:relative;padding:84px 0 0;overflow:hidden}
+.hero-spine{
+  position:absolute;left:18px;top:120px;writing-mode:vertical-rl;text-orientation:mixed;
+  font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--muted);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center;min-height:640px}
+.kicker{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--red);text-transform:uppercase;margin:0 0 26px}
+.kicker-line{display:inline-block;width:28px;height:1px;background:var(--red)}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:48px;line-height:1.22;letter-spacing:-.02em;
+  margin:0 0 26px;color:var(--ink);
+}
+h1 .mark{position:relative;white-space:nowrap;color:var(--red)}
+h1 .mark::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:var(--gold-soft);z-index:-1}
+.lede{font-size:17px;line-height:1.9;color:var(--ink-soft);max-width:560px;margin:0 0 32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;font-size:14px;border:1px solid var(--ink);transition:.2s;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--surface)}
+.btn-primary:hover{background:var(--red);border-color:var(--red)}
+.btn-primary span{font-family:var(--mono);font-size:12px;transition:transform .2s}
+.btn-primary:hover span{transform:translateX(3px)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--red);color:var(--red)}
+.hero-meta{display:flex;gap:32px;margin:0;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero-meta div{min-width:120px}
+.hero-meta dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.hero-meta dd{margin:0;font-size:13px;color:var(--ink-soft)}
+
+/* document visual */
+.hero-visual{position:relative;min-height:0}
+.doc-stack{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start}
+.doc{
+  position:relative;left:0;top:0;width:100%;background:var(--surface);
+  border:1px solid var(--line);padding:26px 26px 22px;
+  box-shadow:14px 14px 0 rgba(18,42,56,.055);
+}
+.doc::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:var(--red-soft)}
+.doc-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px}
+.doc-title{font-family:var(--serif);font-size:20px;font-weight:700;margin:18px 0 12px}
+.doc-table{width:100%;border-collapse:collapse;font-size:11px}
+.doc-table th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--ink);padding:6px 4px}
+.doc-table td{border-bottom:1px solid var(--line-soft);padding:7px 4px;vertical-align:top;color:var(--ink-soft)}
+.doc-table tr.hl td{background:var(--gold-soft);color:var(--ink)}
+.doc-table td:nth-child(2){font-family:var(--mono);color:var(--red);font-weight:700}
+.doc-note{margin-top:14px;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.06em}
+.stamp{
+  position:absolute;right:18px;top:18px;border:2px solid var(--red);color:var(--red);
+  font-family:var(--serif);font-size:15px;line-height:1.25;letter-spacing:.1em;text-align:center;
+  padding:7px 10px;transform:rotate(-7deg);opacity:.82;background:rgba(250,250,245,.6);
+}
+.outline-card{
+  position:relative;right:0;bottom:0;width:88%;margin-left:auto;margin-top:-26px;background:var(--surface);
+  border:1px solid var(--ink);padding:18px 18px 14px;box-shadow:-12px -12px 0 rgba(18,42,56,.05);
+}
+.outline-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:8px}
+.coverage{color:var(--green);border:1px solid var(--green);padding:1px 6px;font-size:9px}
+.outline-card ul{list-style:none;margin:0;padding:0;font-size:11px;line-height:1.9}
+.outline-card li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line-soft);padding:2px 0}
+.outline-card li.l1{font-weight:600;color:var(--ink)}
+.outline-card li.l2{padding-left:16px;color:var(--ink-soft)}
+.outline-card li span{font-family:var(--mono);font-size:8px;color:var(--gold);white-space:nowrap}
+.outline-card li.gap span{color:var(--red)}
+
+.hero-foot{display:flex;gap:26px;flex-wrap:wrap;padding:26px 0 30px;border-top:1px solid var(--line);margin-top:56px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.hero-foot a:hover{color:var(--red)}
+
+/* section basics */
+.section{padding:104px 0;border-top:1px solid var(--line);scroll-margin-top:80px}
+.section:nth-of-type(even):not(.demo-section){background:rgba(250,250,245,.55)}
+.section-head{display:grid;grid-template-columns:88px 1fr;gap:24px;margin-bottom:46px}
+.clause{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--red);padding-top:10px}
+.section-title{font-family:var(--serif);font-size:40px;line-height:1.25;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+.section-sub{font-size:15px;color:var(--muted);max-width:720px;margin:0}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+
+/* problem */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.problem{padding:28px 26px 30px;border-right:1px solid var(--line)}
+.problem:last-child{border-right:none}
+.problem .num{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.1em}
+.problem h3{font-family:var(--serif);font-size:24px;margin:14px 0 10px}
+.problem p{font-size:14px;color:var(--ink-soft);margin:0 0 16px}
+.problem .stat{font-family:var(--serif);font-size:38px;color:var(--ink);line-height:1}
+.problem .stat small{font-family:var(--sans);font-size:12px;color:var(--muted);margin-left:6px}
+.problem .source{font-size:11px;color:var(--muted);margin-top:8px}
+.quote-block{margin-top:40px;padding:24px 28px;border-left:3px solid var(--gold);background:var(--surface);font-family:var(--serif);font-size:20px;line-height:1.8}
+.quote-block cite{display:block;margin-top:10px;font-family:var(--sans);font-size:11px;color:var(--muted);font-style:normal}
+
+/* personas */
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.persona{background:var(--surface);border:1px solid var(--line);padding:26px 24px;position:relative}
+.persona::before{content:"";position:absolute;top:0;left:24px;width:44px;height:3px;background:var(--red)}
+.persona .role{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:8px}
+.persona h3{font-family:var(--serif);font-size:22px;margin:8px 0 4px}
+.persona .quote{font-size:13px;color:var(--ink-soft);font-style:italic;border-left:2px solid var(--gold);padding-left:12px;margin:14px 0}
+.persona dl{margin:0;font-size:12px;line-height:1.7}
+.persona dt{font-weight:600;color:var(--ink);margin-top:10px}
+.persona dd{margin:2px 0 0;color:var(--ink-soft)}
+.jtbd{margin-top:30px;border:1px solid var(--ink);padding:26px 30px;background:var(--surface-2);display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start}
+.jtbd .label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--red)}
+.jtbd p{font-family:var(--serif);font-size:20px;line-height:1.8;margin:0}
+
+/* positioning */
+.position-statement{font-family:var(--serif);font-size:32px;line-height:1.65;max-width:900px;margin:0 0 36px}
+.position-statement em{font-style:normal;color:var(--red);border-bottom:2px solid var(--gold)}
+.not-doing{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--surface)}
+.not-doing div{padding:24px 26px}
+.not-doing div:first-child{border-right:1px solid var(--line)}
+.not-doing h4{margin:0 0 10px;font-size:13px;letter-spacing:.04em}
+.not-doing ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-soft);line-height:1.9}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.principle{border-top:2px solid var(--ink);padding-top:16px}
+.principle .pnum{font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1}
+.principle h4{font-size:15px;margin:8px 0 6px}
+.principle p{font-size:13px;color:var(--ink-soft);margin:0}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:120px 1fr;gap:0;border:1px solid var(--line);background:var(--surface)}
+.arch-layer{display:contents}
+.arch-label{padding:18px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);background:var(--surface-2)}
+.arch-mods{padding:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+.arch-mod{border:1px solid var(--line);padding:7px 10px;font-size:12px;background:var(--paper);color:var(--ink-soft)}
+.arch-mod.key{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.compare{width:100%;border-collapse:collapse;margin-top:36px;font-size:13px}
+.compare th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ink);font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.04em}
+.compare td{padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.compare td:first-child{font-weight:600;width:20%}
+.compare .old{color:var(--red)}
+.compare .new{color:var(--green)}
+
+/* workflow interactive */
+.node-map{display:flex;gap:0;overflow-x:auto;border:1px solid var(--line);background:var(--surface);padding:18px 14px;scrollbar-width:thin}
+.node{flex:0 0 auto;min-width:118px;border:1px solid var(--line);background:var(--paper);padding:12px 12px 10px;cursor:pointer;transition:.15s;position:relative}
+.node + .node{margin-left:10px}
+.node::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--muted);z-index:2}
+.node:last-child::after{content:""}
+.node:hover{border-color:var(--ink)}
+.node.active{border-color:var(--red);background:var(--red-soft);box-shadow:inset 0 0 0 1px var(--red)}
+.node .nid{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.06em}
+.node .ntitle{font-size:12px;font-weight:600;margin:4px 0 6px;line-height:1.4}
+.node .ntag{font-family:var(--mono);font-size:9px;padding:1px 5px;border:1px solid currentColor;display:inline-block}
+.node .ntag.p0{color:var(--red)}
+.node .ntag.p1{color:var(--gold)}
+.node .ntag.ok{color:var(--green)}
+.node-detail{margin-top:18px;border:1px solid var(--line);background:var(--surface);padding:24px 26px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.node-detail h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--muted);font-family:var(--mono)}
+.node-detail p{margin:0;font-size:13px;color:var(--ink-soft)}
+.node-detail .fix p{color:var(--ink)}
+.node-detail .sev{font-family:var(--mono);font-size:10px;color:var(--red);margin-bottom:8px;display:block}
+.p0-list{margin-top:30px}
+.p0-item{display:grid;grid-template-columns:80px 1fr 180px;gap:18px;padding:14px 0;border-bottom:1px solid var(--line-soft);align-items:start}
+.p0-item .id{font-family:var(--mono);font-size:11px;color:var(--red)}
+.p0-item .desc{font-size:13px;color:var(--ink-soft)}
+.p0-item .impact{font-size:12px;color:var(--muted);text-align:right}
+
+/* prompts */
+.prompt-tabs{display:flex;gap:0;border-bottom:1px solid var(--ink);margin-bottom:22px;flex-wrap:wrap}
+.prompt-tab{background:none;border:none;padding:10px 16px;font-family:var(--sans);font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.prompt-tab:hover{color:var(--ink)}
+.prompt-tab.active{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.prompt-panel{display:none;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--surface)}
+.prompt-panel.active{display:grid}
+.prompt-col{padding:20px 22px}
+.prompt-col + .prompt-col{border-left:1px solid var(--line)}
+.prompt-col h4{margin:0 0 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.prompt-col.before h4{color:var(--red)}
+.prompt-col.after h4{color:var(--green)}
+pre.code{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:11px;line-height:1.8;color:var(--ink-soft);background:var(--surface-2);border-left:2px solid var(--gold);padding:14px 16px;max-height:330px;overflow:auto}
+.prompt-note{margin-top:18px;font-size:12px;color:var(--muted)}
+.stack{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;border:1px solid var(--line)}
+.stack div{padding:18px 14px;border-right:1px solid var(--line);background:var(--surface)}
+.stack div:last-child{border-right:none}
+.stack .sn{font-family:var(--mono);font-size:9px;color:var(--red);letter-spacing:.08em}
+.stack h5{font-size:12px;margin:6px 0 4px}
+.stack p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}
+.vibe-map{margin-top:34px;border:1px solid var(--line);background:var(--surface)}
+.vibe-map .vm-head{padding:12px 16px;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between}
+.vibe-map .vm-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line-soft)}
+.vibe-map .vm-row:last-child{border-bottom:none}
+.vibe-map .vm-row div{padding:10px 16px;font-size:12px;line-height:1.7;color:var(--ink-soft)}
+.vibe-map .vm-row div:first-child{border-right:1px solid var(--line-soft);color:var(--muted)}
+.vibe-map .vm-row div:last-child{color:var(--ink)}
+
+/* demo cta */
+.demo-section{background:var(--ink);color:var(--surface);border-top:none}
+.demo-section .section-title{color:var(--surface)}
+.demo-section .section-sub{color:#B9C6CB}
+.demo-section .clause{color:var(--gold)}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.demo-copy p{color:#C4D0D4;font-size:15px;line-height:1.9}
+.demo-copy .btn-primary{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.demo-copy .btn-primary:hover{background:var(--surface);border-color:var(--surface)}
+.demo-copy .btn-ghost{border-color:#5E747D;color:var(--surface)}
+.demo-copy .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.demo-list{list-style:none;padding:0;margin:22px 0 0;font-size:13px;color:#C4D0D4}
+.demo-list li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between}
+.demo-list span{font-family:var(--mono);font-size:10px;color:var(--gold)}
+.browser{border:1px solid #3E5560;background:#0D2029;box-shadow:14px 14px 0 rgba(0,0,0,.18)}
+.browser-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid #3E5560}
+.browser-bar i{width:7px;height:7px;border:1px solid #6B7A80;border-radius:50%;display:inline-block}
+.browser-bar .url{margin-left:10px;font-family:var(--mono);font-size:9px;color:#8FA0A6;border:1px solid #3E5560;padding:2px 8px;flex:1}
+.browser-body{padding:18px;font-size:11px;color:#C4D0D4}
+.browser-body .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.browser-body .badge{font-family:var(--mono);font-size:8px;padding:1px 5px;border:1px solid currentColor}
+.b-green{color:#7BC49A}.b-gold{color:#E0B95E}.b-red{color:#E08A7A}
+
+/* metrics */
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.metric{padding:22px 18px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:none}
+.metric .mnum{font-family:var(--serif);font-size:34px;line-height:1;color:var(--ink)}
+.metric .mlabel{font-size:12px;color:var(--muted);margin-top:8px}
+.metric .mtarget{font-family:var(--mono);font-size:9px;color:var(--red);margin-top:6px}
+.funnel{margin-top:34px;display:grid;gap:8px}
+.funnel-row{display:grid;grid-template-columns:180px 1fr 60px;gap:12px;align-items:center;font-size:12px}
+.funnel-bar{height:22px;background:var(--blue-soft);position:relative}
+.funnel-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
+.funnel-row .pct{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right}
+
+/* docs */
+.doc-list{border-top:1px solid var(--ink)}
+.doc-row{display:grid;grid-template-columns:60px 1fr 180px 80px;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.doc-row .idx{font-family:var(--mono);font-size:11px;color:var(--red)}
+.doc-row .dtitle{font-size:15px;font-weight:600}
+.doc-row .ddesc{font-size:11px;color:var(--muted);margin-top:2px}
+.doc-row .links{display:flex;gap:10px;font-family:var(--mono);font-size:10px}
+.doc-row .links a{border-bottom:1px solid var(--line);padding-bottom:1px}
+.doc-row .links a:hover{color:var(--red);border-color:var(--red)}
+.doc-row .pages{font-family:var(--mono);font-size:10px;color:var(--muted);text-align:right}
+.baseline{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);padding:1px 5px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.doc-row .ddesc .baseline{margin-right:6px}
+
+/* reflection */
+.reflect-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px}
+.reflect-item{padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.reflect-item h4{margin:0 0 6px;font-size:14px}
+.reflect-item p{margin:0;font-size:13px;color:var(--ink-soft)}
+.tradeoff{border:1px solid var(--line);background:var(--surface);padding:24px 26px}
+.tradeoff h4{font-family:var(--serif);font-size:20px;margin:0 0 10px}
+.tradeoff p{font-size:13px;color:var(--ink-soft);margin:0 0 12px}
+.tradeoff .from{color:var(--red);text-decoration:line-through}
+.tradeoff .to{color:var(--green);font-weight:600}
+
+/* footer */
+.footer{background:var(--ink);color:#AEBCC1;padding:54px 0 40px;font-size:12px}
+.footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.footer h4{color:var(--surface);font-family:var(--serif);font-size:18px;margin:0 0 10px}
+.footer p{line-height:1.9;margin:0}
+.footer a:hover{color:var(--gold)}
+.footer .fine{border-top:1px solid #334B56;margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:#7F9299}
+
+/* reveal — progressive enhancement: visible if JS is unavailable */
+.reveal{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media print{
+  .reveal{opacity:1!important;transform:none!important}
+  #scroll-line,.nav{display:none!important}
+  .hero{padding-top:30px}
+  .section{padding:54px 0;break-inside:auto}
+  .section-head{break-after:avoid}
+  .panel,.doc,.outline-card,.persona,.problem,.metric{break-inside:avoid}
+  a{text-decoration:none;color:inherit}
+}
+
+/* responsive */
+@media (max-width:960px){
+  h1{font-size:42px}
+  .hero-grid{grid-template-columns:1fr;gap:40px;min-height:0}
+  .hero-visual{min-height:0}
+  .hero-spine{display:none}
+  .problem-grid,.persona-grid,.principles,.metric-grid{grid-template-columns:1fr}
+  .problem{border-right:none;border-bottom:1px solid var(--line)}
+  .problem:last-child{border-bottom:none}
+  .metric{border-right:none;border-bottom:1px solid var(--line)}
+  .metric:last-child{border-bottom:none}
+  .demo-grid,.reflect-grid{grid-template-columns:1fr}
+  .prompt-panel.active{grid-template-columns:1fr}
+  .prompt-col + .prompt-col{border-left:none;border-top:1px solid var(--line)}
+  .stack{grid-template-columns:1fr 1fr}
+  .stack div{border-bottom:1px solid var(--line)}
+  .node-detail{grid-template-columns:1fr}
+  .doc-row{grid-template-columns:40px 1fr 90px}
+  .doc-row .pages{display:none}
+  .section-head{grid-template-columns:1fr}
+  .clause{padding-top:0}
+  .nav-links{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  h1{font-size:34px}
+  .brand span:last-child{display:none}
+  .nav-cta{font-size:11px;padding:6px 9px;white-space:nowrap}
+  .nav-inner{gap:10px}
+  .section-title{font-size:30px}
+  .hero{padding-top:52px}
+  .doc{width:86%;padding:18px}
+  .outline-card{width:72%}
+  .jtbd{grid-template-columns:1fr;gap:8px}
+  .position-statement{font-size:24px}
+  .not-doing{grid-template-columns:1fr}
+  .not-doing div:first-child{border-right:none;border-bottom:1px solid var(--line)}
+  .vibe-map .vm-row{grid-template-columns:1fr}
+  .vibe-map .vm-row div:first-child{border-right:none;border-bottom:1px solid var(--line-soft)}
+  .hero-meta{gap:18px}
+  .prompt-tabs{overflow-x:auto;flex-wrap:nowrap}
+  .doc-row{grid-template-columns:32px 1fr;gap:12px}
+  .doc-row .links{grid-column:2}
+}
+</style>
+</head>
+<body>
+<div id="scroll-line"></div>
+<script>document.documentElement.classList.add('js');</script>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark">投标</span><span>AI 投标技术方案生成工作台</span></a>
+    <nav class="nav-links">
+      <a href="#problem">问题</a>
+      <a href="#users">用户</a>
+      <a href="#solution">方案</a>
+      <a href="#workflow">工作流</a>
+      <a href="#prompts">提示词</a>
+      <a href="#demo">原型</a>
+      <a href="#docs">文档</a>
+    </nav>
+    <a class="nav-cta" href="demo.html">打开原型</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-spine">技术标 · 初稿 · 2026</div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="kicker-line"></span>AI 产品经理作品集 / 项目 03</p>
+      <h1>把 200 页招标文件，<br>变成一份<span class="mark">可评审</span>的初稿</h1>
+      <p class="lede">AI 投标技术方案生成工作台——不是聊天机器人，是投标团队的项目制工作台。评分驱动、证据优先、人在环路。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="demo.html">打开交互原型 <span>→</span></a>
+        <a class="btn btn-ghost" href="#docs">阅读项目文档</a>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>起点</dt><dd>Coze 工作流 v11</dd></div>
+        <div><dt>产出</dt><dd>6 份 V1.0 文档 + 2 份 V1.1 增补 + 可交互原型</dd></div>
+        <div><dt>目标</dt><dd>初稿 3–5 天 → 4–8 小时（目标，未验证）</dd></div>
+      </dl>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="doc-stack">
+        <div class="doc">
+          <div class="doc-head"><span>招标文件 / 技术标</span><span>第三章 · 评标办法</span></div>
+          <div class="doc-title">技术评分表（节选）</div>
+          <table class="doc-table">
+            <tr><th>评分项</th><th>分值</th><th>评分标准</th></tr>
+            <tr class="hl"><td>总体技术架构</td><td>8</td><td>先进性、扩展性、安全性</td></tr>
+            <tr><td>实施方案</td><td>6</td><td>进度、资源、风险控制</td></tr>
+            <tr><td>项目管理</td><td>5</td><td>组织、沟通、质量保障</td></tr>
+            <tr><td>售后服务</td><td>4</td><td>响应时间、备件、培训</td></tr>
+            <tr><td>类似案例</td><td>3</td><td>近三年同类项目经验</td></tr>
+          </table>
+          <div class="doc-note">P.42 / 4.2 技术评分表 · 合计 100 分</div>
+          <div class="stamp">初稿<br>待评审</div>
+        </div>
+        <div class="outline-card">
+          <div class="outline-head"><span>生成的方案大纲</span><span class="coverage">覆盖率 96%</span></div>
+          <ul>
+            <li class="l1">一、总体技术方案 <span>S-001</span></li>
+            <li class="l2">1.1 技术架构设计 <span>S-001</span></li>
+            <li class="l2">1.2 安全与扩展性 <span>S-002</span></li>
+            <li class="l1">二、实施与交付 <span>S-004</span></li>
+            <li class="l2">2.1 实施进度计划 <span>S-004</span></li>
+            <li class="l2">2.2 风险与应对 <span>S-005</span></li>
+            <li class="l1">三、项目管理 <span>S-006</span></li>
+            <li class="l2 gap">3.1 质量保障体系 <span>待补</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero-foot">
+    <a href="#problem">01 问题</a>
+    <a href="#users">02 用户</a>
+    <a href="#position">03 定位</a>
+    <a href="#solution">04 方案</a>
+    <a href="#workflow">05 工作流</a>
+    <a href="#prompts">06 提示词</a>
+    <a href="#demo">07 原型</a>
+    <a href="#metrics">08 指标</a>
+    <a href="#docs">09 文档</a>
+    <a href="#reflect">10 复盘</a>
+  </div>
+</section>
+<!-- 01 problem -->
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">01 / 问题</div>
+      <div>
+        <h2 class="section-title">标书不是作文，<br>是响应评分表的说明书</h2>
+        <p class="section-sub">一份技术标常见 100–300 页，制作周期 7–20 天。团队最缺的不是“能写字的工具”，而是“把招标要求翻译成可评审结构”的工作台。</p>
+      </div>
+    </div>
+    <div class="problem-grid reveal">
+      <div class="problem">
+        <div class="num">P-01 / 读不完</div>
+        <h3>评分表藏在 200 页里</h3>
+        <p>评分项、技术参数、商务条款、补遗分散在不同章节。人工逐页找评分点，读得慢，还容易漏掉非显性条款。</p>
+        <div class="stat">200页<small>常见技术标规模</small></div>
+        <div class="source">项目文档口径，非行业统计</div>
+      </div>
+      <div class="problem">
+        <div class="num">P-02 / 对不齐</div>
+        <h3>大纲不覆盖评分点</h3>
+        <p>很多团队按经验搭目录，熟悉的章节写得很长，分值高的章节反而一笔带过。评审要看的响应点，找不到。</p>
+        <div class="stat">95%<small>评分覆盖设计门槛</small></div>
+        <div class="source">设计门槛，不是实测结果</div>
+      </div>
+      <div class="problem">
+        <div class="num">P-03 / 不敢用</div>
+        <h3>模型敢编，人不敢签</h3>
+        <p>资质、案例、人员、证书、金额都是要负法律责任的。通用大模型很容易“合理编造”，而投标场景几乎零容忍。</p>
+        <div class="stat">0<small>容忍度：事实错误</small></div>
+        <div class="source">投标合规的基本要求</div>
+      </div>
+    </div>
+    <blockquote class="quote-block reveal">
+      “通用大模型和‘一键生成’解决的是‘写得快’，没有解决‘写得对、写得全、可核对’。真正稀缺的，是能把评分表变成大纲、把大纲变成可追溯初稿的工作台。”
+      <cite>本项目立项判断 · 需求分析报告摘要</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- 02 users -->
+<section class="section" id="users">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">02 / 用户</div>
+      <div>
+        <h2 class="section-title">三种角色，<br>一个共同的截止时间</h2>
+        <p class="section-sub">投标不是一个人的工作。负责人管交付，售前管内容，标书专员管质量；他们的目标不同，但都被同一个截标时间推着走。</p>
+      </div>
+    </div>
+    <div class="persona-grid reveal">
+      <article class="persona">
+        <div class="role">ROLE A / 投标负责人</div>
+        <h3>王经理</h3>
+        <div class="quote">“我不需要 AI 替我写，我需要在截标前 3 天拿到一份能看的初稿。”</div>
+        <dl>
+          <dt>目标</dt><dd>按时交付、少返工、可控风险</dd>
+          <dt>卡点</dt><dd>团队加班、评审点遗漏、版本混乱</dd>
+          <dt>成功标准</dt><dd>初稿进入评审，评分点不丢</dd>
+        </dl>
+      </article>
+      <article class="persona">
+        <div class="role">ROLE B / 售前 · 技术方案</div>
+        <h3>李工</h3>
+        <div class="quote">“每个项目都重写一遍，历史方案找不到、不敢用、不知道怎么改。”</div>
+        <dl>
+          <dt>目标</dt><dd>写得快、写得准、能复用</dd>
+          <dt>卡点</dt><dd>重复造轮子、缺素材、招标文件太长</dd>
+          <dt>成功标准</dt><dd>按章节扩写，素材可追溯</dd>
+        </dl>
+      </article>
+      <article class="persona">
+        <div class="role">ROLE C / 标书专员</div>
+        <h3>小陈</h3>
+        <div class="quote">“最怕最后一版改了，前一版还在群里传；最怕评分表里有一条没响应。”</div>
+        <dl>
+          <dt>目标</dt><dd>不漏项、格式对、版本清</dd>
+          <dt>卡点</dt><dd>合稿、查资质、盯盖章</dd>
+          <dt>成功标准</dt><dd>交付前有一份覆盖检查</dd>
+        </dl>
+      </article>
+    </div>
+    <div class="jtbd reveal">
+      <div class="label">JTBD / 用户任务</div>
+      <p>当我拿到一份 200 页的招标文件、距离截标只剩 7 天时，我想快速识别评分点和采购要求，生成一份结构完整、可追溯、可编辑的技术方案初稿，以便团队把时间花在差异化亮点和商务决策上，而不是从零堆字。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 positioning -->
+<section class="section" id="position">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">03 / 定位</div>
+      <div>
+        <h2 class="section-title">不是聊天机器人，<br>是项目制工作台</h2>
+        <p class="section-sub">投标是多阶段、多角色、强状态的流程。聊天窗口承载不了“项目—文件—要求—框架—正文—评审”的状态，也承载不了“失败了怎么办”。</p>
+      </div>
+    </div>
+    <p class="position-statement reveal">面向投标团队的<em>技术方案初稿工作台</em>：把招标文件变成评分驱动的大纲，把大纲变成可追溯、可编辑的初稿，让团队把时间花在亮点和决策上。</p>
+    <div class="not-doing reveal">
+      <div>
+        <h4>我们不做</h4>
+        <ul>
+          <li>聊天窗口 / 万能助手</li>
+          <li>一键生成最终标书</li>
+          <li>自动提交、电子签章</li>
+          <li>报价策略、法律意见</li>
+          <li>用假进度安抚用户</li>
+        </ul>
+      </div>
+      <div>
+        <h4>我们做</h4>
+        <ul>
+          <li>项目列表 + 项目工作台</li>
+          <li>评分表 → 大纲 → 初稿</li>
+          <li>抽取确认、框架确认、终审</li>
+          <li>引用、待补充、质量报告</li>
+          <li>失败可解释、可恢复</li>
+        </ul>
+      </div>
+    </div>
+    <div class="principles reveal">
+      <div class="principle">
+        <div class="pnum">01</div>
+        <h4>评分驱动</h4>
+        <p>大纲从评分表长出来，每个章节都要回答“响应了哪条评分项”。覆盖率低于 95%，不允许生成。</p>
+      </div>
+      <div class="principle">
+        <div class="pnum">02</div>
+        <h4>证据优先</h4>
+        <p>关键事实要么引用招标条款/知识库，要么标记“待人工补充”。宁可少写，不可编造。</p>
+      </div>
+      <div class="principle">
+        <div class="pnum">03</div>
+        <h4>人在环路</h4>
+        <p>抽取确认、框架确认、终审三道门。AI 起草，人决策；不是全自动，也不假装全自动。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 04 solution -->
+<section class="section" id="solution">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">04 / 方案</div>
+      <div>
+        <h2 class="section-title">把不确定性，<br>关进确定的流程里</h2>
+        <p class="section-sub">前端只和业务层交互，不直接调用 Coze 或飞书。工作流、模型、文档平台都被抽象成可替换的 Provider——先跑通，再解耦。V2 是设计目标，不是已上线版本；下面的改造均待联调验证。</p>
+      </div>
+    </div>
+    <div class="arch reveal" aria-label="产品分层架构">
+      <div class="arch-layer">
+        <div class="arch-label">接入层</div>
+        <div class="arch-mods"><span class="arch-mod key">Web 工作台</span><span class="arch-mod">管理后台</span><span class="arch-mod">项目列表</span><span class="arch-mod">项目工作台</span></div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-label">业务层</div>
+        <div class="arch-mods"><span class="arch-mod">项目管理</span><span class="arch-mod">文件服务</span><span class="arch-mod">任务编排</span><span class="arch-mod key">评审与确认</span><span class="arch-mod">状态机</span></div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-label">AI 能力层</div>
+        <div class="arch-mods"><span class="arch-mod">文档解析 / OCR</span><span class="arch-mod key">结构化抽取</span><span class="arch-mod key">评分驱动大纲</span><span class="arch-mod">分段生成</span><span class="arch-mod">RAG / 知识库</span><span class="arch-mod">质量校验</span></div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-label">集成层</div>
+        <div class="arch-mods"><span class="arch-mod">Coze Workflow Provider</span><span class="arch-mod">飞书 Document Provider</span><span class="arch-mod">模型路由</span><span class="arch-mod">对象存储</span></div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-label">数据层</div>
+        <div class="arch-mods"><span class="arch-mod">业务库 PostgreSQL</span><span class="arch-mod">知识库 / 向量</span><span class="arch-mod">评测集</span><span class="arch-mod">运行日志</span></div>
+      </div>
+    </div>
+    <table class="compare reveal">
+      <thead><tr><th>维度</th><th>v1 · 能跑通的 Demo</th><th>v2 · 设计目标（未上线）</th></tr></thead>
+      <tbody>
+        <tr><td>输入</td><td class="old">单文件 + 自由文本要求</td><td class="new">多文件 + 结构化项目信息 + 模板</td></tr>
+        <tr><td>抽取</td><td class="old">一次 LLM，4096 token，无 Schema</td><td class="new">分块抽取 + JSON Schema + 完整性校验</td></tr>
+        <tr><td>大纲</td><td class="old">模型拍脑袋列标题</td><td class="new">评分项映射 + 平铺章节大纲 + 覆盖率门槛</td></tr>
+        <tr><td>正文</td><td class="old">每章 ≥2 万字，全文重复注入</td><td class="new">按权重分配，单次 3000–5000 字，局部上下文</td></tr>
+        <tr><td>事实</td><td class="old">“避免无根据的信息”软约束</td><td class="new">知识库白名单 + 引用 + 待补充标记</td></tr>
+        <tr><td>人工</td><td class="old">全自动，无确认</td><td class="new">抽取确认、框架确认、终审三道门</td></tr>
+        <tr><td>异常</td><td class="old">失败即中断，无提示</td><td class="new">错误码 + 重试 + 降级 + 可操作提示</td></tr>
+        <tr><td>观测</td><td class="old">无 run_id、无成本统计</td><td class="new">全链路事件、token、耗时、成本</td></tr>
+      </tbody>
+    </table>
+    <p class="prompt-note reveal">V2 是设计，不是已经上线的线上修复；完整率、可读性与事实准确性仍待真实项目评测。逐项改造与待联调项见 <a href="source/workflow/V2-REMEDIATION.md" style="text-decoration:underline;color:var(--blue)">source/workflow/V2-REMEDIATION.md</a>。</p>
+  </div>
+</section>
+
+<!-- 05 workflow -->
+<section class="section" id="workflow">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">05 / 工作流</div>
+      <div>
+        <h2 class="section-title">逐节点拆开，<br>才发现问题在哪</h2>
+        <p class="section-sub">8 个顶层节点、2 个循环、4 个 LLM 节点、3 个插件节点。点击节点查看现状、风险与改造建议。</p>
+      </div>
+    </div>
+    <div class="node-map reveal" role="tablist" aria-label="工作流节点">
+      <button class="node active" data-node="start"><div class="nid">100001</div><div class="ntitle">开始</div><span class="ntag p1">P1</span></button>
+      <button class="node" data-node="read"><div class="nid">197236</div><div class="ntitle">读取招标文件</div><span class="ntag p1">P1</span></button>
+      <button class="node" data-node="extract"><div class="nid">127426</div><div class="ntitle">抽取采购内容<br>与评分标准</div><span class="ntag p0">P0</span></button>
+      <button class="node" data-node="l1"><div class="nid">150581</div><div class="ntitle">确定方案<br>一级框架</div><span class="ntag p0">P0</span></button>
+      <button class="node" data-node="loop1"><div class="nid">167311</div><div class="ntitle">循环①<br>二级框架</div><span class="ntag p0">P0</span></button>
+      <button class="node" data-node="doc"><div class="nid">114469</div><div class="ntitle">创建<br>飞书文档</div><span class="ntag p1">P1</span></button>
+      <button class="node" data-node="loop2"><div class="nid">168718</div><div class="ntitle">循环②<br>详细内容</div><span class="ntag p0">P0</span></button>
+      <button class="node" data-node="end"><div class="nid">900001</div><div class="ntitle">结束</div><span class="ntag p1">P1</span></button>
+    </div>
+    <div class="node-detail reveal" id="node-detail">
+      <div><h4>现状</h4><p id="nd-now"></p></div>
+      <div><h4>风险</h4><p id="nd-risk"></p></div>
+      <div class="fix"><h4>改造建议</h4><span class="sev" id="nd-sev"></span><p id="nd-fix"></p></div>
+    </div>
+    <div class="p0-list reveal">
+      <div class="p0-item"><div class="id">P0-01</div><div class="desc"><strong>写入飞书时 document_id 取了 data.url</strong><br>创建节点同时返回 data.token，按插件约定应传 token；传 URL 是否兼容需真实验证。</div><div class="impact">可能“创建成功、写入失败”</div></div>
+      <div class="p0-item"><div class="id">P0-02</div><div class="desc"><strong>两个循环都写死 10 次</strong><br>一级框架超过 10 条时，后续章节会被静默截断。</div><div class="impact">框架缺章，覆盖率失真</div></div>
+      <div class="p0-item"><div class="id">P0-03</div><div class="desc"><strong>单章要求“不少于 20000 字”</strong><br>约 3 万 token，超出常规模型单次稳定输出；maxTokens 131072 是请求上限，不是稳定输出能力。</div><div class="impact">截断、重复堆砌、成本失控</div></div>
+      <div class="p0-item"><div class="id">P0-04</div><div class="desc"><strong>抽取输出仅 4096 token</strong><br>200 页招标文件的评分表无法一次列全，模型会自动概括，概括就丢项。</div><div class="impact">评分点遗漏，下游全错</div></div>
+      <div class="p0-item"><div class="id">P0-05</div><div class="desc"><strong>没有 JSON Schema、没有事实约束、没有人工确认</strong><br>字段会漂移，资质/案例可能被编造，错误会一路放大到成稿。</div><div class="impact">不可解析、不合规、不敢用</div></div>
+    </div>
+    <p class="prompt-note reveal">完整诊断见《工作流梳理与诊断报告》：10 个 P0、10 个 P1、5 个 P2，含 YAML 证据、根因分析与 v2 改造路线图。V2 修复清单逐项引用原 YAML 节点与字段，明确标注“待联调”，不是线上已修复。</p>
+  </div>
+</section>
+<!-- 06 prompts -->
+<section class="section" id="prompts">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">06 / 提示词</div>
+      <div>
+        <h2 class="section-title">从“一段咒语”，<br>到一套提示词栈</h2>
+        <p class="section-sub">同一个任务，改造前是自然语言约定，改造后是 JSON Schema、局部上下文、引用与自检。下面四组对比来自真实工作流。</p>
+      </div>
+    </div>
+    <div class="prompt-tabs reveal" role="tablist">
+      <button class="prompt-tab active" data-tab="extract">抽取评分项</button>
+      <button class="prompt-tab" data-tab="outline">一级框架</button>
+      <button class="prompt-tab" data-tab="section">二级框架</button>
+      <button class="prompt-tab" data-tab="expand">章节扩写</button>
+    </div>
+    <div class="prompt-panel active reveal" id="panel-extract">
+      <div class="prompt-col before"><h4>BEFORE / 自然语言约定</h4><pre class="code">你是一个标书写作专家
+提取招标文件{{input}}中的采购内容和评审表；
+采购内容包括服务内容、参数、建设内容、技术要求等，
+请将详细具体内容保存在 neirong；
+评分办法指的是评审办法、评审表、评分表等，
+请将详细具体内容保存在 pingfen</pre></div>
+      <div class="prompt-col after"><h4>AFTER / JSON Schema + 来源</h4><pre class="code">你是投标文件分析专家。下面是招标文件片段，
+页码范围 {{page_range}}，章节 {{section_title}}。
+仅输出 JSON：
+{
+  "requirements": [{"id":"R-001","category":"",
+    "content":"","mandatory":true,
+    "source":{"page":0,"clause":"","quote":""}}],
+  "scoring_items": [{"id":"S-001","category":"",
+    "title":"","score":0,"criteria":[],
+    "evidence_required":[],"source":{"page":0},
+    "confidence":0.0}],
+  "risks": [{"type":"废标/资质/时间","content":""}]
+}
+规则：只抽取原文明确出现的内容；找不到填 null；
+每个评分项必须带分值与来源页码；表格逐行抽取。</pre></div>
+    </div>
+    <div class="prompt-panel reveal" id="panel-outline">
+      <div class="prompt-col before"><h4>BEFORE / 拍脑袋列标题</h4><pre class="code">根据{{nr}}{{pf}}，完成{{yaoqiu}}，
+输出成一级框架
+例如：
+一、实施方案
+二、服务方案
+三、...
+分别将一、二、三...保存在数组中</pre></div>
+      <div class="prompt-col after"><h4>AFTER / 评分映射 + 覆盖率</h4><pre class="code">你是投标技术方案架构师。输入评分项、采购要求、
+用户要求、模板。生成平铺章节大纲，仅输出 JSON：
+{
+  "chapters":[{"id":"H-01","title":"",
+    "scoring_refs":[],"word_budget":0}],
+  "coverage":{"covered":0,"total":0,"rate":0},
+  "gaps":["未覆盖的评分项 ID"]
+}
+规则：一级 6–12 个；所有分值 ≥2 的评分项必须映射；
+word_budget 按评分分值分配；必备章节：技术、实施、项目管理、
+质量、售后、安全；不要输出解释。</pre></div>
+    </div>
+    <div class="prompt-panel reveal" id="panel-section">
+      <div class="prompt-col before"><h4>BEFORE / 纯文本 + 全文注入</h4><pre class="code">参考{{nr}}{{pf}}的内容，根据{{one_leve}}这个
+一级框架内容，帮我生成二级框架内容，
+输出的内容包含一级标题和二级标题的内容。
+例如：
+输入：三、技术方案
+输出：
+三、技术方案
+3.1技术背景
+3.2技术对比
+3.3技术选型
+要求，只完成输入内容部分的扩写。</pre></div>
+      <div class="prompt-col after"><h4>AFTER / 结构化 + 局部上下文</h4><pre class="code">你是投标技术方案架构师。只为当前一级章节
+{{one_level}} 生成二级节点，仅输出 JSON：
+{
+  "section_id":"H-03",
+  "children":[{"id":"H-03-01","title":"",
+    "scoring_refs":[],"key_points":[],
+    "estimated_words":0}]
+}
+规则：二级节点 2–6 个；只传当前章节相关的
+评分项与招标原文片段，不要传全文；
+不要生成其他章节；不要输出解释。</pre></div>
+    </div>
+    <div class="prompt-panel reveal" id="panel-expand">
+      <div class="prompt-col before"><h4>BEFORE / 2 万字一刀切</h4><pre class="code">参考{{nr}}{{pf}}，对{{input}}内容进行扩写，
+扩写后的字数不少于20000字。
+根据内容适当增加表格辅助说明。
+限制：输出内容必须结构清晰、逻辑连贯，
+符合正常的标书语言规范和格式要求；
+扩写内容应基于专业知识和合理推理，
+避免出现无根据的信息。</pre></div>
+      <div class="prompt-col after"><h4>AFTER / 预算 + 引用 + 待补充</h4><pre class="code">你是{{industry}}投标技术方案专家。撰写章节：
+{{section_title}}。
+【评分项】{{scoring_items}}
+【招标原文】{{tender_excerpt}}
+【知识库】{{knowledge_snippets}}
+规则：
+1. 逐条响应评分项，段末标注 [来源: 页码/条款]；
+2. 资质、案例、人员、证书、金额只能来自知识库，
+   缺失写【待人工补充：具体项】；
+3. 不重复其他章节；不编造数据、时间、客户；
+4. 字数 {{word_budget}} 字左右（±15%）；
+5. 输出 Markdown；生成后输出自检 JSON。</pre></div>
+    </div>
+    <p class="prompt-note reveal">四段提示词的原文、审查与优化版见《提示词工程与 Vibe Coding 实录》。项目还保留了一段 DeepSeek 模拟测试提示词（LangGPT 结构、分治法、L1…LX 标签）和一段 15 部分的产品规格书式 Vibe Coding 提示词。</p>
+    <div class="stack reveal">
+      <div><div class="sn">LAYER 01</div><h5>系统层</h5><p>角色、语体、合规红线、输出格式</p></div>
+      <div><div class="sn">LAYER 02</div><h5>任务层</h5><p>本章目标、评分项、字数预算</p></div>
+      <div><div class="sn">LAYER 03</div><h5>上下文层</h5><p>招标原文、知识库、优秀段落</p></div>
+      <div><div class="sn">LAYER 04</div><h5>约束层</h5><p>引用格式、待补充、术语表、禁用词</p></div>
+      <div><div class="sn">LAYER 05</div><h5>自检层</h5><p>覆盖、重复、事实、格式检查</p></div>
+    </div>
+    <div class="vibe-map reveal">
+      <div class="vm-head"><span>VIBE CODING 提示词的要求</span><span>原型里的落地</span></div>
+      <div class="vm-row"><div>不要聊天窗口，不要“上传—一键生成”的简单页面</div><div>项目列表 + 项目工作台 + 9 个页面</div></div>
+      <div class="vm-row"><div>无法获取内部阶段时，不要伪造进度</div><div>阶段时间线 + 已运行时间 + 过程消息</div></div>
+      <div class="vm-row"><div>模拟模式必须明确标识，不能伪装成真实运行</div><div>顶部固定横幅 + 成功页“示例链接”提示</div></div>
+      <div class="vm-row"><div>PAT 不得出现在页面、代码、错误、日志中</div><div>设置页只显示“已配置/未配置” + 安全说明</div></div>
+      <div class="vm-row"><div>失败页要说明阶段、原因、解决办法、是否可重试</div><div>E3005 失败页 + 重试 + 返回修改 + 错误码</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 demo -->
+<section class="section demo-section" id="demo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">07 / 原型</div>
+      <div>
+        <h2 class="section-title">不是效果图，<br>是可以点完的流程</h2>
+        <p class="section-sub">9 个页面、成功/失败两条路径、模拟模式、防重复提交、密钥不落前端。主流程是“新建 4 步 → 抽取确认 → 大纲确认 → 模拟生成”；所有数据均为演示模拟，页面会明确标识。</p>
+      </div>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-copy reveal">
+        <p>原型覆盖从“创建项目”到“拿到飞书文档”的完整链路。你可以上传一份模拟招标文件、填写撰写要求，先确认抽取（分值合计按演示项目 100 分校验），再确认大纲（覆盖率 ≥95% 才放行），最后观看生成进度；也可以切换到失败模式，看错误如何被解释和恢复。</p>
+        <p>两个细节：进度页不伪造内部百分比，拿不到阶段就显示“任务已开始 + 已运行时间”；模拟模式始终显示横幅，不把演示结果伪装成真实运行。示例 100 分只用于原型演示，CLI 会按每个项目的 totalScore 核对抽取合计，不假定 100 分。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="demo.html">打开交互原型 <span>→</span></a>
+          <a class="btn btn-ghost" href="#docs">查看 PRD</a>
+        </div>
+        <ul class="demo-list">
+          <li>项目列表 / 状态筛选 <span>P01</span></li>
+          <li>新建项目 / 上传 / 要求 <span>P02–P04</span></li>
+          <li>提交确认 / 防重复 <span>P05</span></li>
+          <li>抽取确认 / 分值合计 <span>P05a</span></li>
+          <li>大纲确认 / 覆盖率 ≥95% <span>P05b</span></li>
+          <li>生成进度 / 阶段时间线 <span>P06</span></li>
+          <li>成功页 / 失败页 <span>P07–P08</span></li>
+          <li>模拟模式 / 安全设置 <span>P09</span></li>
+        </ul>
+      </div>
+      <div class="browser reveal" aria-hidden="true">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="url">demo.html / 项目列表</span></div>
+        <div class="browser-body">
+          <div class="row"><span>演示模式 · 尚未调用真实工作流</span><span class="badge b-gold">MOCK</span></div>
+          <div class="row"><span>抽取确认 · 示例合计 100 / 100</span><span class="badge b-gold">待确认</span></div>
+          <div class="row"><span>大纲确认 · 覆盖率 95.0%</span><span class="badge b-gold">待确认</span></div>
+          <div class="row"><span>智慧园区二期 · 技术方案</span><span class="badge b-green">已生成</span></div>
+          <div class="row"><span>城市大脑运维服务</span><span class="badge b-gold">生成中</span></div>
+          <div class="row"><span>某局数据治理平台</span><span class="badge b-red">失败</span></div>
+          <div class="row"><span>新建投标项目</span><span class="badge b-green">+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 metrics -->
+<section class="section" id="metrics">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">08 / 指标</div>
+      <div>
+        <h2 class="section-title">不追“生成字数”，<br>追“有效初稿”</h2>
+        <p class="section-sub">北极星是“周有效初稿数”：一周内生成并进入评审的初稿数量。它同时衡量生成成功和业务可用。下面四个数都是设计目标或试点假设，不是实际结果；95% 同时是原型门禁规则。</p>
+      </div>
+    </div>
+    <div class="metric-grid reveal">
+      <div class="metric"><div class="mnum">4–8h</div><div class="mlabel">初稿产出时长</div><div class="mtarget">目标 / 现状 3–5 天 / 未验证</div></div>
+      <div class="metric"><div class="mnum">95%</div><div class="mlabel">评分点覆盖率（规则门槛）</div><div class="mtarget">设计门槛 / 目标 / 非实测</div></div>
+      <div class="metric"><div class="mnum">98%</div><div class="mlabel">生成成功率（长期目标）</div><div class="mtarget">目标 / 试点验证 / 非当前结果</div></div>
+      <div class="metric"><div class="mnum">≤¥20</div><div class="mlabel">单项目模型成本</div><div class="mtarget">目标 / MVP 预算 / 未验证</div></div>
+    </div>
+    <div class="funnel reveal">
+      <div class="funnel-row"><span>创建项目</span><div class="funnel-bar"><i style="width:100%"></i></div><span class="pct">100%</span></div>
+      <div class="funnel-row"><span>上传并解析成功</span><div class="funnel-bar"><i style="width:92%"></i></div><span class="pct">92%</span></div>
+      <div class="funnel-row"><span>确认抽取结果</span><div class="funnel-bar"><i style="width:78%"></i></div><span class="pct">78%</span></div>
+      <div class="funnel-row"><span>确认大纲</span><div class="funnel-bar"><i style="width:71%"></i></div><span class="pct">71%</span></div>
+      <div class="funnel-row"><span>生成完成</span><div class="funnel-bar"><i style="width:65%"></i></div><span class="pct">65%</span></div>
+      <div class="funnel-row"><span>打开文档</span><div class="funnel-bar"><i style="width:58%"></i></div><span class="pct">58%</span></div>
+    </div>
+    <p class="prompt-note reveal">漏斗数值为演示模拟，用于说明“从创建到有效初稿”的流失点；目标值为立项假设，不是实际业绩。98% 是长期目标成功率，不是本轮试点的通过线；试点筛选与 Go/NoGo 口径见 08。示例抽取 100 分只用于原型，CLI 按项目总分核对。完整指标体系见《需求分析报告》第九章。</p>
+  </div>
+</section>
+
+<!-- 09 docs -->
+<section class="section" id="docs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">09 / 文档</div>
+      <div>
+        <h2 class="section-title">六份 V1.0 文档，<br>V1.1.1 当前交付</h2>
+        <p class="section-sub">旧六份 Word/PDF 保留 V1.0 基线；07/08 是 V1.1 系列的 HTML/PDF 增补，当前交付为 V1.1.1（2026-11-14），不替换旧文档。另附本地 skill、可打印样例和 V2 修复清单，均标注了实现边界。</p>
+      </div>
+    </div>
+    <div class="doc-list reveal">
+      <div class="doc-row">
+        <div class="idx">01</div>
+        <div><div class="dtitle">需求分析报告</div><div class="ddesc"><span class="baseline">V1.0 基线</span>市场、用户、痛点、竞品、需求优先级、北极星指标</div></div>
+        <div class="links"><a href="docs/01-requirements.docx">DOCX</a><a href="docs/01-requirements.pdf">PDF</a></div>
+        <div class="pages">15 页</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">02</div>
+        <div><div class="dtitle">产品方案设计</div><div class="ddesc"><span class="baseline">V1.0 基线</span>分层架构、工作流 v2、数据契约、提示词栈、安全与评测</div></div>
+        <div class="links"><a href="docs/02-solution-design.docx">DOCX</a><a href="docs/02-solution-design.pdf">PDF</a></div>
+        <div class="pages">19 页</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">03</div>
+        <div><div class="dtitle">产品需求文档（PRD）</div><div class="ddesc"><span class="baseline">V1.0 基线</span>9 个页面、20 条 FR、状态机、错误码、验收清单</div></div>
+        <div class="links"><a href="docs/03-prd.docx">DOCX</a><a href="docs/03-prd.pdf">PDF</a></div>
+        <div class="pages">17 页</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">04</div>
+        <div><div class="dtitle">工作流梳理与诊断报告</div><div class="ddesc"><span class="baseline">V1.0 基线</span>8 个节点逐项拆解、10 个 P0、根因分析、改造路线图</div></div>
+        <div class="links"><a href="docs/04-workflow-diagnosis.docx">DOCX</a><a href="docs/04-workflow-diagnosis.pdf">PDF</a></div>
+        <div class="pages">19 页</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">05</div>
+        <div><div class="dtitle">提示词工程与 Vibe Coding 实录</div><div class="ddesc"><span class="baseline">V1.0 基线</span>DeepSeek 模拟提示词、4 段工作流提示词、Vibe Coding 规格书</div></div>
+        <div class="links"><a href="docs/05-prompt-engineering.docx">DOCX</a><a href="docs/05-prompt-engineering.pdf">PDF</a></div>
+        <div class="pages">13 页</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">06</div>
+        <div><div class="dtitle">面试讲述稿与项目复盘</div><div class="ddesc"><span class="baseline">V1.0 基线</span>30 秒 / 2 分钟 / 10 分钟版本、15 个追问、演示脚本</div></div>
+        <div class="links"><a href="docs/06-interview-story.docx">DOCX</a><a href="docs/06-interview-story.pdf">PDF</a></div>
+        <div class="pages">11 页</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">07</div>
+        <div><div class="dtitle">交付更新：V1.1 本地工作流、验收口径与边界</div><div class="ddesc"><span class="baseline">V1.1 增补</span>CLI 实际状态、平铺章节、哈希确认、lastExport、验收与试点边界</div></div>
+        <div class="links"><a href="docs/07-delivery-update.html">HTML</a><a href="docs/07-delivery-update.pdf">PDF</a></div>
+        <div class="pages">V1.1</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">08</div>
+        <div><div class="dtitle">用户研究计划：验证“敢不敢用”</div><div class="ddesc"><span class="baseline">V1.1 增补</span>访谈与概念测试分层、语义匹配金标、按项目中位数/P90、试点门槛</div></div>
+        <div class="links"><a href="docs/08-user-research-plan.html">HTML</a><a href="docs/08-user-research-plan.pdf">PDF</a></div>
+        <div class="pages">V1.1</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">TOOL</div>
+        <div><div class="dtitle">本地 skill：bid-proposal-local</div><div class="ddesc"><span class="baseline">随包源</span>宿主 AI 做语义，Node CLI 做状态、确认与导出；不调用模型、不联网</div></div>
+        <div class="links"><a href="skills/bid-proposal-local/SKILL.md">SKILL</a><a href="skills/bid-proposal-local/scripts/bid-tool.mjs">CLI</a></div>
+        <div class="pages">本地</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">SAMPLE</div>
+        <div><div class="dtitle">本地工作流演示样例</div><div class="ddesc"><span class="baseline">演示数据</span>已确认的抽取/大纲/草稿与导出的可打印 HTML，不是真实投标文件</div></div>
+        <div class="links"><a href="samples/local-workflow/demo-proposal.html">HTML</a><a href="samples/local-workflow/demo-proposal.md">MD</a></div>
+        <div class="pages">演示</div>
+      </div>
+      <div class="doc-row">
+        <div class="idx">V2</div>
+        <div><div class="dtitle">工作流 V2 修复清单</div><div class="ddesc"><span class="baseline">待联调</span>逐项引用原 YAML 节点与字段：token、数组循环、分段预算、分块抽取、人工门、回滚</div></div>
+        <div class="links"><a href="source/workflow/V2-REMEDIATION.md">MD</a></div>
+        <div class="pages">待联调</div>
+      </div>
+    </div>
+    <p class="prompt-note reveal">建议阅读顺序：04 诊断 → 01 需求 → 02 方案 → 03 PRD → 05 提示词 → 06 讲述稿 → 07 交付更新 → 08 用户研究。面试前重点看 06 的演示脚本与追问。原始提示词 7 份（Markdown）见 <a href="prompts/README.md" style="text-decoration:underline;color:var(--blue)">prompts/README.md</a>；也可下载 <a href="portfolio.pdf" style="text-decoration:underline;color:var(--blue)">V1.0 打印版作品集 PDF</a>，当前实现见 07 增补。</p>
+  </div>
+</section>
+
+<!-- 10 reflection -->
+<section class="section" id="reflect">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="clause">10 / 复盘</div>
+      <div>
+        <h2 class="section-title">如果重做一次，<br>我会先做三件事</h2>
+        <p class="section-sub">这个项目最大的价值，不是证明“AI 能写标书”，而是把“能跑通”拆成了“可诊断、可设计、可验收”的产品过程。</p>
+      </div>
+    </div>
+    <div class="reflect-grid">
+      <div class="reveal">
+        <div class="reflect-item"><h4>先做 5 个真实项目的跟随观察</h4><p>现在的用户画像和痛点排序来自行业资料与工作流实践，属于待验证假设。下一步用真实项目记录时间线，再定优先级。</p></div>
+        <div class="reflect-item"><h4>先验证“评分覆盖率”能不能算准</h4><p>覆盖率是产品的核心指标，也是最难算准的指标。如果算不准，质量报告就是装饰。应该先做算法验证，再做页面。</p></div>
+        <div class="reflect-item"><h4>原型阶段就拉业务人员做可用性测试</h4><p>不要等到最后才验证“业务人员能不能独立完成”。5 个人、3 个任务，就能发现大部分导航和文案问题。</p></div>
+        <div class="reflect-item"><h4>把“演示”和“真实”分得更清楚</h4><p>模拟模式是必要的，但要在数据、链接、状态上都明确标识。面试官会记住这个细节，客户也会。</p></div>
+      </div>
+      <div class="reveal">
+        <div class="tradeoff">
+          <h4>最大的取舍：字数 vs 质量</h4>
+          <p>原工作流要求每章不少于 2 万字，因为“厚”看起来专业。我把它改成按评分权重分配字数，单次 3000–5000 字。</p>
+          <p><span class="from">每章 20,000 字</span> → <span class="to">按权重 3,000–5,000 字/段</span></p>
+          <p>字数少了，但这是设计取舍，不等于质量提升；完整率、可读性与事实准确性仍需在真实项目和金标上评测，当前不能宣称已经提升。评审看的是响应和证据，不是厚度；厚度可以用模板和排版解决，内容和事实不能。</p>
+        </div>
+        <div class="tradeoff" style="margin-top:18px">
+          <h4>最大的不足</h4>
+          <p>没有真实用户访谈和大规模生成数据；知识库只做了设计，没有实际录入；V2 仍是设计，原型的真实工作流接入仍是模拟。这些是下一步要补的，不影响它作为“产品化路径”的证明。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <h4>AI 投标技术方案生成工作台</h4>
+      <p>一个 AI 产品经理作品集：从一条 Coze 工作流出发，完成诊断、需求、方案、PRD、提示词与可交互原型。评分驱动、证据优先、人在环路。</p>
+    </div>
+    <div>
+      <h4>快速入口</h4>
+      <p><a href="demo.html">交互原型</a><br><a href="#workflow">工作流诊断</a><br><a href="docs/07-delivery-update.html">07 交付更新</a><br><a href="docs/08-user-research-plan.html">08 用户研究</a><br><a href="#docs">项目文档</a></p>
+    </div>
+    <div>
+      <h4>说明</h4>
+      <p>行业数据来自公开协会/行业报道，口径不一，已在文档中标注；目标值为立项假设，不是实际业绩；V2 是设计，不是已上线修复；原型为演示模式，数据为模拟。</p>
+    </div>
+  </div>
+  <div class="wrap fine">
+    <span>AI 产品经理作品集 · 2026</span>
+    <span>Coze Workflow · Feishu Docs · Vibe Coding</span>
+  </div>
+</footer>
+
+<script>
+// scroll progress
+const line=document.getElementById('scroll-line');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  line.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+},{passive:true});
+// reveal on scroll
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+},{threshold:.05,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// prompt tabs
+document.querySelectorAll('.prompt-tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const id=btn.dataset.tab;
+    document.querySelectorAll('.prompt-tab').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelectorAll('.prompt-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));
+  });
+});
+// workflow nodes
+const nodeData={
+  start:{sev:'P1 / 输入设计',now:'两个必填输入：zbwj（招标文件）、yaoqiu（自由文本要求）。',risk:'关键信息（项目名、截标时间、模板、知识库）只能塞进一段自由文本，业务人员门槛高。',fix:'拆成项目元信息、招标文件、撰写要求三层；工作流内部组装提示词，不让用户写提示词。'},
+  read:{sev:'P1 / 文档接入',now:'文件读取插件单次读取，输出纯文本 data；超时 180s，重试 0 次。',risk:'长文档无页码/章节结构；扫描件无 OCR；格式不支持、文件过大、解析失败没有分支。',fix:'校验 → OCR → 解析 → 章节切分 → chunk；每一步可恢复，失败给用户可操作提示。'},
+  extract:{sev:'P0 / 地基',now:'豆包·2.0·pro，maxTokens 4096，JSON 模式；输出 neirong、pingfen 两段长文本。',risk:'无 Schema、无分块、无来源页码；4096 token 装不下 200 页评分表，模型会自动概括并丢项。',fix:'分块抽取 JSON（requirements/scoring_items/risks），带分值、证明材料、页码；合并后做分值合计与空值校验。'},
+  l1:{sev:'P0 / 结构',now:'豆包·2.0·pro，输出 list<string> 一级标题；示例“一、实施方案 / 二、服务方案”。',risk:'大纲不映射评分项，无法保证覆盖；无数量、排序、必备章节约束；超过 10 条会撞循环上限。',fix:'评分项 → 章节映射；平铺大纲带 scoring_refs、word_budget；覆盖率 <95% 阻断。'},
+  loop1:{sev:'P0 / 循环',now:'数组循环，loopCount 写死 10；每次注入完整 neirong+pingfen；输出纯文本二级框架。',risk:'第 11 条起静默截断；全文重复注入导致成本与跑偏；纯文本无法结构化回填。',fix:'按数组长度遍历；只传当前一级章节相关片段；输出 JSON；局部上下文。'},
+  doc:{sev:'P1 / 集成',now:'飞书 create_document，标题固定“标书”，返回 data.url 与 data.token。',risk:'标题不可检索；正文生成前就创建文档，失败会产生孤儿文档；未用 token 做 document_id。',fix:'标题=项目名+日期；先写模板占位；document_id 用 data.token；失败可清理。'},
+  loop2:{sev:'P0 / 生成',now:'数组循环，loopCount 10；GLM-4.7，maxTokens 131072，temperature 1；每章要求 ≥2 万字。',risk:'单次输出远超稳定能力；全文重复注入；温度 1 不利事实稳定；无知识库、无引用、无待补充，存在编造风险。',fix:'按权重分配字数，单次 3000–5000 字；温度 0.3–0.5；RAG + 引用 + 【待人工补充】；分章自检。'},
+  end:{sev:'P1 / 输出',now:'只返回 data.url。',risk:'没有 run_id、框架、覆盖报告、警告、耗时、token 成本；失败没有结构化错误。',fix:'返回 project_id、run_id、document_url、outline、coverage_report、warnings、usage、duration_ms。'}
+};
+const ndNow=document.getElementById('nd-now'),ndRisk=document.getElementById('nd-risk'),ndFix=document.getElementById('nd-fix'),ndSev=document.getElementById('nd-sev');
+document.querySelectorAll('.node').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.node').forEach(b=>b.classList.toggle('active',b===btn));
+    const d=nodeData[btn.dataset.node];
+    ndNow.textContent=d.now;ndRisk.textContent=d.risk;ndFix.textContent=d.fix;ndSev.textContent=d.sev;
+  });
+});
+// init
+if(nodeData.start){ndNow.textContent=nodeData.start.now;ndRisk.textContent=nodeData.start.risk;ndFix.textContent=nodeData.start.fix;ndSev.textContent=nodeData.start.sev;}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+type: Workflow
+version: 1.0.0
+main:
+    id: 7672402420454277120
+    name: biaoshu_write_11
+    desc: 标书生成：读取招标文件、提取采购内容和评分标准、确定方案一级框架、确定二级框架、详细内容生成、存入飞书
+    icon: FileBizType.BIZ_BOT_WORKFLOW/3828923980060148_1786414290602722946_mTODDem20I.png
+    version: ""
+    flowMode: 0
+    commitId: ""
+sub: []

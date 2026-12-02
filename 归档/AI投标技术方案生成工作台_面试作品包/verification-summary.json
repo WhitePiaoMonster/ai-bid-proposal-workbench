@@ -1,0 +1,74 @@
+{
+  "release_version": "1.1.1",
+  "verification_date": "2026-11-14",
+  "scope": "full",
+  "node_version": "v24.22.1",
+  "platform": "win32",
+  "checks": [
+    {
+      "id": "links",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "id": "bid-tool-tests",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "id": "demo-smoke",
+      "status": "passed",
+      "exit_code": 0
+    }
+  ],
+  "cli_tests_passed": 17,
+  "ui_smoke_checks_passed": 42,
+  "ui_browser": "Edge (channel msedge)",
+  "overall_status": "passed",
+  "gold_evaluation": "awaiting_authorized_input",
+  "source_files": [
+    {
+      "path": "source/scripts/verify-release.js",
+      "sha256": "641640fd5f39b1089a46a749c2e40a77f437e258347c915b66cc225c097fd095",
+      "bytes": 12698,
+      "error": null
+    },
+    {
+      "path": "source/scripts/verify-links.js",
+      "sha256": "a3f0ac76589e586ea34630db7fe1bcb3c3112ca745bae2e5b059e5e40409462f",
+      "bytes": 1734,
+      "error": null
+    },
+    {
+      "path": "source/scripts/demo-smoke.js",
+      "sha256": "708bf1173a207bfe8d40809573e14287233fdc2011424749623df8e5e91edb6e",
+      "bytes": 18333,
+      "error": null
+    },
+    {
+      "path": "skills/bid-proposal-local/tests/bid-tool.test.mjs",
+      "sha256": "23c014a528a422b2ae4196bc4f6c3897b705d8c9deb9fb7f0dff4287d405f876",
+      "bytes": 28989,
+      "error": null
+    },
+    {
+      "path": "skills/bid-proposal-local/scripts/bid-tool.mjs",
+      "sha256": "5010d27049d2012484f7d00abfce55b7aa732011423f3d6c1b6be97ac1271054",
+      "bytes": 58038,
+      "error": null
+    },
+    {
+      "path": "index.html",
+      "sha256": "e1b6b2fd871e2d7cc1080ae23a34dff13a8daf0d49f938510117386db6f27b9a",
+      "bytes": 71561,
+      "error": null
+    },
+    {
+      "path": "demo.html",
+      "sha256": "298607f3cbfc4ea16d153096c3cc9734cc523fcf03c82a315da19471bd3eedf2",
+      "bytes": 104000,
+      "error": null
+    }
+  ],
+  "raw_evidence_sha256": "62cac46100cd51bb8bd1b0ab03fa049d4e15142d5cbbe67d59d8976090878115"
+}
