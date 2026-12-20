@@ -10,7 +10,7 @@
 
 1. 双击 `运行演示.cmd`：用模拟数据跑完整流程，输出到作品包的 `runs\local-demo-<时间戳>\`，生成 Markdown 和可打印 HTML。
 2. 双击 `运行测试.cmd`：检查作品包链接，并运行全部 CLI 测试（含真实 API 适配层的 mock 测试）。
-3. 双击 `完整校验.cmd`：统一复验，需要 Playwright 和本机 Edge/Chrome；浏览器起不来时会记录为环境阻塞。
+3. 双击 `完整校验.cmd`：统一复验（链接与必需文件 → bid-tool 测试 → llm-run 适配层 mock 测试 → 浏览器 smoke），当前共 30 项 CLI 测试和 42 项浏览器检查；需要 Playwright 和本机 Edge/Chrome（或 Playwright 自带 Chromium），浏览器起不来时会记录为环境阻塞。
 
 运行演示和测试需要先安装 Node.js 18 或更高版本。没有安装的话，到 Node.js 官网下载 LTS 版本即可。只打开交互演示和作品集不需要 Node.js。
 
@@ -74,7 +74,7 @@ node source/scripts/verify-links.js
 # 全部 CLI 测试（含 API 适配层 mock）
 node --test skills/bid-proposal-local/tests/bid-tool.test.mjs skills/bid-proposal-local/tests/llm-run.test.mjs
 
-# 统一复验（需 Playwright + Edge/Chrome）
+# 统一复验（需 Playwright + Edge/Chrome 或 Chromium）：链接 + 30 项 CLI 测试 + 42 项 UI smoke
 node source/scripts/verify-release.js --out ./.review/validation
 ```
 

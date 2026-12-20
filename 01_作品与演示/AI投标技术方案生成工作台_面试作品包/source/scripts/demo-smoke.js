@@ -11,9 +11,10 @@
  *   6. 重试不能绕过门禁：缺少确认快照的失败项目会回到抽取确认
  *   7. 新控件键盘操作：分值输入、映射复选框、章节按钮、确认/生成按钮
  *
- * 运行（使用 bundled Playwright，不安装依赖）：
- *   $env:NODE_PATH='C:/Users/JCJia/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
+ * 运行（需 Playwright；也可改用系统 Edge / Chrome）：
+ *   npm install playwright && npx playwright install chromium
  *   node scripts/demo-smoke.js
+ *   若 playwright 装在别处，用 NODE_PATH 指向它的 node_modules。
  *
  * 浏览器优先尝试系统 Edge / Chrome，最后才尝试 Playwright 自带 Chromium。
  * 浏览器 profile、截图和结果 JSON 默认写到当前 worktree 根目录下的 .demo-smoke-cache
@@ -30,8 +31,8 @@ let playwright;
 try {
   playwright = require('playwright');
 } catch (err) {
-  console.error('无法加载 playwright。请设置 NODE_PATH 指向 bundled node_modules，例如：');
-  console.error("  $env:NODE_PATH='C:/Users/JCJia/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'");
+  console.error('无法加载 playwright。请先安装（npm install playwright && npx playwright install chromium），');
+  console.error('或用 NODE_PATH 指向已包含 playwright 的 node_modules。');
   console.error('原始错误：' + err.message);
   process.exit(2);
 }

@@ -15,7 +15,12 @@ const docsDir = path.resolve(sourceRoot, "..", "docs");
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(docsDir, { recursive: true });
 
-const files = fs.readdirSync(mdDir).filter((f) => f.endsWith(".md")).sort();
+// 07/08 是 V1.1 系列的 HTML/PDF 增补：HTML 为排版源，不生成 Word 版。
+const HTML_ONLY_DOCS = new Set(["07-delivery-update.md", "08-user-research-plan.md"]);
+const files = fs
+  .readdirSync(mdDir)
+  .filter((f) => f.endsWith(".md") && !HTML_ONLY_DOCS.has(f))
+  .sort();
 if (!files.length) {
   console.error("No markdown files found in", mdDir);
   process.exit(1);

@@ -28,12 +28,12 @@ This project is an AI Product Manager interview portfolio for the **AI 投标技
 
 ## Build / verify
 
-运行入口和命令速查见根目录 `02_运行工具/README.md`。作品包保持自包含：不要将 `skills/`、`source/scripts/`、`demo.html` 移出包外，否则会破坏与 V1.1.1 ZIP 的一致性；开发分支的改动在重新打包前不进入 ZIP。历史归档与旧版本位置见 `../_归档/AI投标技术方案生成工作台/历史归档_2026-12-02/`。
+运行入口和命令速查见根目录 `02_运行工具/README.md`。作品包保持自包含：不要将 `skills/`、`source/scripts/`、`demo.html` 移出包外，否则会破坏与 V1.1.2 ZIP 的一致性；改动在重新打包前不进入 ZIP（发布包说明见 `03_发布包/README.md`）。历史归档与旧版本位置见 `../_归档/AI投标技术方案生成工作台/历史归档_2026-12-02/`。
 
 ```bash
 cd "01_作品与演示/AI投标技术方案生成工作台_面试作品包/source"
 npm install
-npm run build      # rebuild docx/pdf into ../docs
+npm run build      # rebuild 01–06 docx/pdf into ../docs (07/08 are HTML/PDF only)
 npm run verify     # check relative links + required files
 ```
 
@@ -41,4 +41,4 @@ Demo smoke test: open `demo.html`, create a project with the sample file, start 
 
 ## Current priority
 
-V1.1 implements both **抽取确认** and **大纲确认** in `demo.html`. The browser demo checks weighted coverage. The local CLI also checks mandatory-item coverage. Follow `../_归档/AI投标技术方案生成工作台/历史归档_2026-12-02/sdlc/plan.md` for the next iteration, starting with aligning the portfolio documentation and its rendered copies with these implementation boundaries.
+V1.1.2 is the current release (2026-12-20). V1.1 implements both **抽取确认** and **大纲确认** in `demo.html`. V1.1.2 adds the optional DeepSeek extraction adapter (`scripts/llm-run.mjs`, candidate-only, never auto-confirms), the demo “立即完成” button (skips simulated waiting, not gates), and `llm-run.test.mjs` (30 CLI tests total). The browser demo checks weighted coverage; the local CLI also checks mandatory-item coverage. Next steps follow `04_交接与开发/HANDOVER.md` (real-material gold evaluation, pilot, online integration); when behavior changes, keep portfolio docs, rendered copies, `release-manifest.json` and the release ZIP aligned.

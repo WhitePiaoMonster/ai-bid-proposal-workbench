@@ -1,13 +1,18 @@
 {
-  "release_version": "1.1.1",
-  "date": "2026-11-14",
+  "release_version": "1.1.2",
+  "date": "2026-12-20",
   "git_commit": null,
   "revision_type": "file-sha256-manifest",
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 94,
-      "sha256": "4adb53a2d5c45c488221ce803cd0571d4b668ef1a60b2afaa462b651d2f8d00f"
+      "bytes": 86,
+      "sha256": "096c192a1d7b9bef865f93d218e1bf534885a26c195eb88d30b083ca483214ec"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5163,
+      "sha256": "0fdc7659a282d08ed2ff784786868654d3b2a4e966e476dbeee57db8d0668948"
     },
     {
       "path": "assets/workflow-coze.png",
@@ -16,8 +21,8 @@
     },
     {
       "path": "demo.html",
-      "bytes": 104000,
-      "sha256": "298607f3cbfc4ea16d153096c3cc9734cc523fcf03c82a315da19471bd3eedf2"
+      "bytes": 104321,
+      "sha256": "0e96dccd68406899001d2f5d08fbca60edddf455090539cb1449445677023dd0"
     },
     {
       "path": "docs/01-requirements.docx",
@@ -81,13 +86,13 @@
     },
     {
       "path": "docs/07-delivery-update.html",
-      "bytes": 25941,
-      "sha256": "79559374436109bc1a7ee018acfb7424a221564f26c65737618ad5e49a69d90a"
+      "bytes": 29887,
+      "sha256": "d505aa423aaa35e56a2330fa1097ffcf33a9f11e3108383e1c2ca0c84ae13145"
     },
     {
       "path": "docs/07-delivery-update.pdf",
-      "bytes": 368837,
-      "sha256": "694a5a3e43a3886982a9d74488b00b71c9ae0c33072c0681525efe6779a8d868"
+      "bytes": 784595,
+      "sha256": "bc26f878003380e79f55189a6ebc90c517bed641f3a0cc776919ffde857096ab"
     },
     {
       "path": "docs/08-user-research-plan.html",
@@ -100,6 +105,11 @@
       "sha256": "ad485828c15d2c509782403f6d3810e7ec1f6e636ef83a34b8ba4697715d3bef"
     },
     {
+      "path": "evaluation/README.md",
+      "bytes": 3846,
+      "sha256": "b5b382c7e076941068ae20135b99fb7ec0cc86ebd60eb04410f05822b6698fb6"
+    },
+    {
       "path": "evaluation/gold-template.json",
       "bytes": 508,
       "sha256": "f0510d11ff5a20a83d7e44628f32af2db283721ea0e3859e51f6a7633b69da86"
@@ -110,14 +120,9 @@
       "sha256": "f64b229d1f9154459598519bf837a2006c637737bfba89d9f3f5dc04981b4da4"
     },
     {
-      "path": "evaluation/README.md",
-      "bytes": 3846,
-      "sha256": "b5b382c7e076941068ae20135b99fb7ec0cc86ebd60eb04410f05822b6698fb6"
-    },
-    {
       "path": "index.html",
-      "bytes": 71561,
-      "sha256": "e1b6b2fd871e2d7cc1080ae23a34dff13a8daf0d49f938510117386db6f27b9a"
+      "bytes": 70868,
+      "sha256": "302e6dcb4ff8474f7dbdfcbd9991bc1af974ee6955f87a2ba7fe18447c1d3d4e"
     },
     {
       "path": "portfolio.pdf",
@@ -165,11 +170,6 @@
       "sha256": "81270dc15aa80b7083b236647fc6ccce7e5f4740245f9e337e0303c9c9443064"
     },
     {
-      "path": "README.md",
-      "bytes": 4087,
-      "sha256": "9ffe23650e710607ecc82040b9eeb7d19156d351c58a58a80c6e756cf07ab001"
-    },
-    {
       "path": "samples/local-workflow/demo-project/drafts.json",
       "bytes": 2401,
       "sha256": "b44a5a106c9826f24f8f0fc4adc2bcf36213cba93e6ea1dc0cc95f57179eee5c"
@@ -205,9 +205,19 @@
       "sha256": "6554cfde1f5843b6809e38ef801f7269f24e8f5f05378f56acf70e164a63b27e"
     },
     {
+      "path": "skills/bid-proposal-local/.env.example",
+      "bytes": 316,
+      "sha256": "c69d9b67823b0b34e4425cbdf76974b700856cd1e70146f036f7077c926e9083"
+    },
+    {
+      "path": "skills/bid-proposal-local/SKILL.md",
+      "bytes": 6992,
+      "sha256": "29e367e8748c964f4f80c166e282cb9410050ccbc10b69e9ceb271c5566f74df"
+    },
+    {
       "path": "skills/bid-proposal-local/references/schema.md",
-      "bytes": 12471,
-      "sha256": "6fe32c68eba9a041aacd09a79f4bfdadee8d0dc4f8997b39363ea6e8a3c43354"
+      "bytes": 12658,
+      "sha256": "ff43cb7bd9c0ab94d1499b254deff25cc8895a2918cd54102796209c475645a3"
     },
     {
       "path": "skills/bid-proposal-local/references/workflow-mapping.md",
@@ -216,18 +226,43 @@
     },
     {
       "path": "skills/bid-proposal-local/scripts/bid-tool.mjs",
-      "bytes": 58038,
-      "sha256": "5010d27049d2012484f7d00abfce55b7aa732011423f3d6c1b6be97ac1271054"
+      "bytes": 59449,
+      "sha256": "6022786e7a0b457173ed215d17858511fc26ab4da84f1509aad150a0239b7438"
     },
     {
-      "path": "skills/bid-proposal-local/SKILL.md",
-      "bytes": 5094,
-      "sha256": "e251e8c2e0477e4204e7ce40705480e6b37cef81c3a5b4af1901ea59a4005699"
+      "path": "skills/bid-proposal-local/scripts/llm-client.mjs",
+      "bytes": 5192,
+      "sha256": "9bae95d21293e33154619202a2f13ffd26f4e43078abe8bd212540e9693643e5"
+    },
+    {
+      "path": "skills/bid-proposal-local/scripts/llm-config.mjs",
+      "bytes": 4121,
+      "sha256": "10be53b9e8889d064224866f72e48063d5dddf154a7f437ee3a52f3d5bccc153"
+    },
+    {
+      "path": "skills/bid-proposal-local/scripts/llm-prompt.mjs",
+      "bytes": 2599,
+      "sha256": "ca262af60e4874c2413536ed21a6a82f60b546e8c2698484b1213fe2fb5a4635"
+    },
+    {
+      "path": "skills/bid-proposal-local/scripts/llm-run.mjs",
+      "bytes": 14776,
+      "sha256": "2fdbd737e313ffe41aec839ad15021430327099bacde6ef2d513f81c4a8fd571"
     },
     {
       "path": "skills/bid-proposal-local/tests/bid-tool.test.mjs",
-      "bytes": 28989,
-      "sha256": "23c014a528a422b2ae4196bc4f6c3897b705d8c9deb9fb7f0dff4287d405f876"
+      "bytes": 29599,
+      "sha256": "5fdd769ec73e8a66205f32d40f046797e19eb620df2f5f8cf8e6f78c60f4c654"
+    },
+    {
+      "path": "skills/bid-proposal-local/tests/llm-run.test.mjs",
+      "bytes": 8765,
+      "sha256": "664bbd293b428ffec8156648caeb5881ba426d6cdb32391a1cb58c5fe9a05496"
+    },
+    {
+      "path": "source/README.md",
+      "bytes": 3925,
+      "sha256": "11ba5e00a0726825fd6ea24c6db524b71b65ceeec77214ded4f4dd24e7e495a9"
     },
     {
       "path": "source/assets/workflow-coze.png",
@@ -266,8 +301,8 @@
     },
     {
       "path": "source/markdown/07-delivery-update.md",
-      "bytes": 20734,
-      "sha256": "cfad40fd10ece4e9b191a1dd2d727e0aa63ca502ee8e9fdc728c29084ddf0aa4"
+      "bytes": 23987,
+      "sha256": "f46b25890115d27ceabe28c8796911d7dfd9dacf89f60f39f2995f51f3104d22"
     },
     {
       "path": "source/markdown/08-user-research-plan.md",
@@ -276,23 +311,23 @@
     },
     {
       "path": "source/package.json",
-      "bytes": 445,
-      "sha256": "82088b06a50e318467f2a8ae6c52afc28a35f74ca3a5fdd2603371f94567a0a1"
-    },
-    {
-      "path": "source/README.md",
-      "bytes": 2994,
-      "sha256": "eb23bbc27d36a4ceea8f305e67e83c08f02285ed73b6dcba2c1debdba288b8c1"
+      "bytes": 480,
+      "sha256": "7cacc81c785c12ecda8e2339a7ee053bcc961a64fc9432264f51ac283029659d"
     },
     {
       "path": "source/scripts/build-docs.js",
-      "bytes": 1597,
-      "sha256": "a20675087d33c72f860e1a4df4c8227743e471223e837607c0c4f3f360bd26a5"
+      "bytes": 1807,
+      "sha256": "61f8f561cadfdd509cc925e5fb5453ff0fae0a79fc2ce9ec047ca581906b5b69"
     },
     {
       "path": "source/scripts/demo-smoke.js",
-      "bytes": 18333,
-      "sha256": "708bf1173a207bfe8d40809573e14287233fdc2011424749623df8e5e91edb6e"
+      "bytes": 18342,
+      "sha256": "7332b23ac10511685ec773fb4f5a3dcfa59ea2688e7cfd074709875d6899c434"
+    },
+    {
+      "path": "source/scripts/html-to-pdf.js",
+      "bytes": 1925,
+      "sha256": "ee5e6c2683d3142c58e6bf473bdfe999b0d1cac231500ea1d30dd9c3ba01baf0"
     },
     {
       "path": "source/scripts/md2docx.js",
@@ -301,23 +336,18 @@
     },
     {
       "path": "source/scripts/verify-links.js",
-      "bytes": 1734,
-      "sha256": "a3f0ac76589e586ea34630db7fe1bcb3c3112ca745bae2e5b059e5e40409462f"
+      "bytes": 2054,
+      "sha256": "61389b2157ac8fa1bf4b1e1f54926206079b96bea55a52595041c91383e72682"
     },
     {
       "path": "source/scripts/verify-release.js",
-      "bytes": 12698,
-      "sha256": "641640fd5f39b1089a46a749c2e40a77f437e258347c915b66cc225c097fd095"
+      "bytes": 13276,
+      "sha256": "cc20bf1ed025f4bd4ed0ca333c6a6138a894c4a580e0293fa82a357c3e0e0af3"
     },
     {
       "path": "source/scripts/xdamage_stub.c",
       "bytes": 651,
       "sha256": "fc792390e3e9ccad750bc7ffab6db162eb47369b56aebeee14be120353e488c3"
-    },
-    {
-      "path": "source/workflow/biaoshu_write_11-draft.yaml",
-      "bytes": 32256,
-      "sha256": "e75b76631f4a9cf2cfb5287e0144e58c8fa1d68f9ca03371a2d6e75d2aa9f8dd"
     },
     {
       "path": "source/workflow/MANIFEST.yml",
@@ -330,9 +360,14 @@
       "sha256": "45185038272dc814414587eb3ec3cc55ce0b4df2726aaa54ba39ec774f8bf424"
     },
     {
+      "path": "source/workflow/biaoshu_write_11-draft.yaml",
+      "bytes": 32256,
+      "sha256": "e75b76631f4a9cf2cfb5287e0144e58c8fa1d68f9ca03371a2d6e75d2aa9f8dd"
+    },
+    {
       "path": "verification-summary.json",
-      "bytes": 2090,
-      "sha256": "a1f078ae72c926923a9c5cc622e6c433ec590e6e7abcc4bce421de11cc536541"
+      "bytes": 3681,
+      "sha256": "19ff08c23706994889a838cab1bf426d053c6625a18eaae11faf28eed72b9780"
     }
   ]
 }

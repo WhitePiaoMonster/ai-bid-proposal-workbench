@@ -824,7 +824,7 @@ word_budget 按评分分值分配；必备章节：技术、实施、项目管�
       <div class="clause">07 / 原型</div>
       <div>
         <h2 class="section-title">不是效果图，<br>是可以点完的流程</h2>
-        <p class="section-sub">9 个页面、成功/失败两条路径、模拟模式、防重复提交、密钥不落前端。主流程是“新建 4 步 → 抽取确认 → 大纲确认 → 模拟生成”；所有数据均为演示模拟，页面会明确标识。</p>
+        <p class="section-sub">9 个页面、成功/失败两条路径、模拟模式、防重复提交、密钥不落前端。主流程是“新建 4 步 → 抽取确认 → 大纲确认 → 模拟生成”；所有数据均为演示模拟，页面会明确标识。生成阶段可点“立即完成”跳过模拟等待，不跳过任何门禁。</p>
       </div>
     </div>
     <div class="demo-grid">
@@ -896,8 +896,8 @@ word_budget 按评分分值分配；必备章节：技术、实施、项目管�
     <div class="section-head reveal">
       <div class="clause">09 / 文档</div>
       <div>
-        <h2 class="section-title">六份 V1.0 文档，<br>V1.1.1 当前交付</h2>
-        <p class="section-sub">旧六份 Word/PDF 保留 V1.0 基线；07/08 是 V1.1 系列的 HTML/PDF 增补，当前交付为 V1.1.1（2026-11-14），不替换旧文档。另附本地 skill、可打印样例和 V2 修复清单，均标注了实现边界。</p>
+        <h2 class="section-title">六份 V1.0 文档，<br>V1.1.2 当前交付</h2>
+        <p class="section-sub">旧六份 Word/PDF 保留 V1.0 基线；07/08 是 V1.1 系列的 HTML/PDF 增补，当前交付为 V1.1.2（2026-12-20），不替换旧文档。另附本地 skill、可选 DeepSeek 抽取适配层、可打印样例和 V2 修复清单，均标注了实现边界。</p>
       </div>
     </div>
     <div class="doc-list reveal">
@@ -939,7 +939,7 @@ word_budget 按评分分值分配；必备章节：技术、实施、项目管�
       </div>
       <div class="doc-row">
         <div class="idx">07</div>
-        <div><div class="dtitle">交付更新：V1.1 本地工作流、验收口径与边界</div><div class="ddesc"><span class="baseline">V1.1 增补</span>CLI 实际状态、平铺章节、哈希确认、lastExport、验收与试点边界</div></div>
+        <div><div class="dtitle">交付更新：V1.1 本地工作流、验收口径与边界</div><div class="ddesc"><span class="baseline">V1.1 增补</span>CLI 实际状态、平铺章节、哈希确认、lastExport、验收与试点边界；第十节为 V1.1.2 增补（DeepSeek 抽取适配层、立即完成、30 项 CLI 测试）</div></div>
         <div class="links"><a href="docs/07-delivery-update.html">HTML</a><a href="docs/07-delivery-update.pdf">PDF</a></div>
         <div class="pages">V1.1</div>
       </div>
@@ -951,8 +951,8 @@ word_budget 按评分分值分配；必备章节：技术、实施、项目管�
       </div>
       <div class="doc-row">
         <div class="idx">TOOL</div>
-        <div><div class="dtitle">本地 skill：bid-proposal-local</div><div class="ddesc"><span class="baseline">随包源</span>宿主 AI 做语义，Node CLI 做状态、确认与导出；不调用模型、不联网</div></div>
-        <div class="links"><a href="skills/bid-proposal-local/SKILL.md">SKILL</a><a href="skills/bid-proposal-local/scripts/bid-tool.mjs">CLI</a></div>
+        <div><div class="dtitle">本地 skill：bid-proposal-local</div><div class="ddesc"><span class="baseline">随包源</span>宿主 AI 做语义，Node CLI 做状态、确认与导出；CLI 不联网；V1.1.2 另含可选的 DeepSeek 抽取适配层 llm-run.mjs（只产出候选 JSON）</div></div>
+        <div class="links"><a href="skills/bid-proposal-local/SKILL.md">SKILL</a><a href="skills/bid-proposal-local/scripts/bid-tool.mjs">CLI</a><a href="skills/bid-proposal-local/scripts/llm-run.mjs">llm-run</a></div>
         <div class="pages">本地</div>
       </div>
       <div class="doc-row">
@@ -968,7 +968,7 @@ word_budget 按评分分值分配；必备章节：技术、实施、项目管�
         <div class="pages">待联调</div>
       </div>
     </div>
-    <p class="prompt-note reveal">建议阅读顺序：04 诊断 → 01 需求 → 02 方案 → 03 PRD → 05 提示词 → 06 讲述稿 → 07 交付更新 → 08 用户研究。面试前重点看 06 的演示脚本与追问。原始提示词 7 份（Markdown）见 <a href="prompts/README.md" style="text-decoration:underline;color:var(--blue)">prompts/README.md</a>；也可下载 <a href="portfolio.pdf" style="text-decoration:underline;color:var(--blue)">V1.0 打印版作品集 PDF</a>，当前实现见 07 增补。</p>
+    <p class="prompt-note reveal">建议阅读顺序：04 诊断 → 01 需求 → 02 方案 → 03 PRD → 05 提示词 → 06 讲述稿 → 07 交付更新 → 08 用户研究。面试前重点看 06 的演示脚本与追问。原始提示词 7 份（Markdown）见 <a href="prompts/README.md" style="text-decoration:underline;color:var(--blue)">prompts/README.md</a>；也可下载 <a href="portfolio.pdf" style="text-decoration:underline;color:var(--blue)">V1.0 打印版作品集 PDF</a>，当前实现见 07 增补（V1.1.2 变化见第十节）。</p>
   </div>
 </section>
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>需求、方案与验收增补</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>交付更新 V1.1.2 本地工作流与验收口径</title><style>
 :root{color-scheme:light;color:#192d3a;background:#f3f0e7;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 *{box-sizing:border-box} body{margin:0;padding:28px 16px} main{max-width:940px;margin:auto;padding:36px 48px;background:#fff;line-height:1.65;font-size:15px}
 .kicker{font-size:12px;color:#913b2c;letter-spacing:.08em;border-bottom:1px solid #cbbfb0;padding-bottom:8px;margin-bottom:18px}
@@ -9,7 +9,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto} th,t
 blockquote{border-left:3px solid #9d523c;margin:10px 0;padding:2px 12px;background:#faf4eb} .nav{margin:0 auto 12px;max-width:940px;font-size:13px}
 @page{size:A4;margin:15mm 15mm 16mm} @media print{body,main{margin:0;padding:0;max-width:none;background:#fff} main{font-size:10.5pt;line-height:1.55} h1{font-size:21pt} h2{font-size:14pt} h3{font-size:11.5pt} .nav{display:none} h1,h2,h3{break-after:avoid} tr{break-inside:avoid} thead{display:table-header-group} table,pre{font-size:9pt} p,li{widows:2;orphans:2} *{print-color-adjust:exact}}
 @media screen and (max-width:650px){body{padding:10px}main{padding:20px 14px}table{display:block;overflow-x:auto}h1{font-size:24px}}
-</style></head><body><nav class="nav"><a href="../index.html">返回作品集</a> · <a href="07-delivery-update.pdf">打印版 PDF</a></nav><main><div class="kicker">AI 投标技术方案生成工作台 · 07 / V1.1 交付增补</div><h1>交付更新 V1.1.1 本地工作流与验收口径</h1>
+</style></head><body><nav class="nav"><a href="../index.html">返回作品集</a> · <a href="07-delivery-update.pdf">打印版 PDF</a></nav><main><div class="kicker">AI 投标技术方案生成工作台 · 07 / V1.1 交付增补</div><h1>交付更新 V1.1.2 本地工作流与验收口径</h1>
 <p>本文是 V1.0 六份文档的增补，不重建原 Word/PDF；与旧文档冲突时，以本文记录的当前实现为准。V1.1 的目标不是把原型做得更大，而是把“AI 能生成”推进到“团队敢确认、能导出、可复盘”。</p>
 <p>需要先说明版本关系：原六份文档仍是 V1.0 基线；本文与 08 是 V1.1 增补。V1.1 的本地 CLI、skill 和前端 demo 是三个不同层，不能互相冒充：CLI 证明状态与规则，demo 证明交互，skill 证明宿主 AI 的操作约束；三者都没有完成真实 Coze/飞书联调。</p>
 <h2>一、问题与用户假设</h2>
@@ -251,13 +251,13 @@ blockquote{border-left:3px solid #9d523c;margin:10px 0;padding:2px 12px;backgrou
 <p>L3 真实试点：3–5 个在投项目、8–12 名用户，观察从读文件到初稿评审的完整链路，记录耗时、人工改写、事实错误、成功率和成本。4–8 小时、98%、≤¥20 都是待验证目标；95% 只是覆盖率规则。耗时按每个项目的时间差计算，报中位数和 P90，不用“总耗时 ÷ 项目数”冒充中位数。具体口径、招募访谈与概念测试的分层、试点筛选门槛和 Go/NoGo 见 08。</p>
 <h2>八、30 秒 / 2 分钟 / 5 分钟讲述脚本</h2>
 <p><strong>30 秒。</strong> 我把一条能跑的 AI 标书工作流，推进成了一个可验收的本地 V1.1：AI 负责抽取、搭大纲、写章节，确定性 CLI 负责状态、两道哈希确认、95% 评分覆盖和导出。状态不是写死的阶段，而是每次按文件与确认实时计算；失败用非零退出码，<code>lastExport</code> 只做审计。它还不是生产系统，但把“生成”变成了可检查、可回退的交付链路。</p>
-<p><strong>2 分钟。</strong> 投标团队缺的不是更多文字，而是截标前一份敢拿去评审的初稿。V1.0 的 Coze 工作流能生成，但 URL 当 token、循环写死、长文截断、评分点漏抽，也没有人工门。V1.1 没有继续堆功能，而是拆职责：宿主 AI 做语义，Node CLI 做确定性控制。输入 TXT/MD，先抽评分项，按项目总分校验并确认；再按唯一评分 ID 生成平铺大纲，CLI 对加权覆盖不足 95% 或 mandatory 未覆盖直接阻断，浏览器 demo 只阻断加权覆盖不足 95%；确认后逐章生成，最后导出 Markdown 和可打印 HTML。两次确认绑定内容哈希，上游一改，下游自动失效，避免“确认的是 A，导出的是 B”。状态由 <code>status</code> 按文件和确认实时计算，没有持久化 FAILED/DRAFTING/EXPORTED；失败就是非零退出，<code>lastExport</code> 记录上次导出的四个哈希。验证上，仓库有 17 项 CLI <code>node:test</code> 和 42 项浏览器 smoke 的既有记录，390px 是独立视口检查；2026-11-14 已对当前实现复跑，CLI 17 项、浏览器 42 项均通过，390px 检查仍引用历史记录。合成夹具用 40 分总技术分、覆盖 38 分验证 95% 规则，但这不是客户效果。4–8 小时、98%、≤¥20 仍是待验证目标。</p>
+<p><strong>2 分钟。</strong> 投标团队缺的不是更多文字，而是截标前一份敢拿去评审的初稿。V1.0 的 Coze 工作流能生成，但 URL 当 token、循环写死、长文截断、评分点漏抽，也没有人工门。V1.1 没有继续堆功能，而是拆职责：宿主 AI 做语义，Node CLI 做确定性控制。输入 TXT/MD，先抽评分项，按项目总分校验并确认；再按唯一评分 ID 生成平铺大纲，CLI 对加权覆盖不足 95% 或 mandatory 未覆盖直接阻断，浏览器 demo 只阻断加权覆盖不足 95%；确认后逐章生成，最后导出 Markdown 和可打印 HTML。两次确认绑定内容哈希，上游一改，下游自动失效，避免“确认的是 A，导出的是 B”。状态由 <code>status</code> 按文件和确认实时计算，没有持久化 FAILED/DRAFTING/EXPORTED；失败就是非零退出，<code>lastExport</code> 记录上次导出的四个哈希。验证上，V1.1.1 有 17 项 CLI <code>node:test</code> 和 42 项浏览器 smoke 的既有记录，390px 是独立视口检查；2026-12-20 V1.1.2 复跑时 CLI 为 30 项（含 11 项适配层 mock）、浏览器 42 项通过，390px 检查仍引用历史记录。合成夹具用 40 分总技术分、覆盖 38 分验证 95% 规则，但这不是客户效果。4–8 小时、98%、≤¥20 仍是待验证目标。</p>
 <p><strong>5 分钟。</strong> 我会分五段讲。</p>
 <p>第一段，问题。投标的难点不是写不出字，而是时间紧、评分点散、事实风险高。团队真正需要的是一份能评审的初稿，不是一篇看起来很长的文章。</p>
 <p>第二段，诊断。V1.0 工作流跑通过，但我逐节点看，发现写入参数、固定循环、单章字数和抽取上下文都有硬伤。这些只说明改造方向，不能说明线上已经修好。</p>
 <p>第三段，决策。我没有继续做“全能平台”，而是先做本地可控链路：只吃 TXT/MD，AI 通过 skill 做抽取、大纲和逐章草稿，CLI 管状态、契约、去重加权、确认和导出。PDF/OCR、Coze、飞书都明确不做，因为它们会把核心验证拖进集成细节。</p>
 <p>第四段，控制。两道确认都绑定哈希：抽取要过项目总分校验，CLI 要求大纲达到 95% 加权覆盖且 mandatory 全覆盖；浏览器 demo 只校验 95% 加权覆盖，不单独校验 mandatory。改任何上游，旧确认立即失效，导出被阻断。<code>status</code> 不沿用旧阶段，而是每次按文件与确认重新计算；失败用非零退出码，<code>lastExport</code> 只记录上次导出及其哈希。这样产品不是“点过确认”，而是“对版本负责”。</p>
-<p>第五段，证据与边界。仓库有 17 项 CLI <code>node:test</code>、42 项浏览器 smoke 的既有记录，390px 是独立视口检查；合成夹具验证了 40 分覆盖 38 分。2026-11-14 的复跑通过，原型仍是 mock，CLI 不调用模型、不联网，也不做 PDF/OCR/飞书；真实访谈、线上联调和规模化生成评测都还没做。所以这是一份可复现的工程与产品底稿，不是已经证明的商业结果。</p>
+<p>第五段，证据与边界。V1.1.1 有 17 项 CLI <code>node:test</code> 和 42 项浏览器 smoke 的既有记录；V1.1.2 增至 30 项 CLI 测试（含 11 项适配层 mock），2026-12-20 复跑通过，390px 是独立视口检查；合成夹具验证了 40 分覆盖 38 分。原型仍是 mock，CLI 主流程不调用模型、不联网，也不做 PDF/OCR/飞书，只有可选的抽取适配层会调用模型且只产出候选 JSON；真实访谈、线上联调和规模化生成评测都还没做。所以这是一份可复现的工程与产品底稿，不是已经证明的商业结果。</p>
 <h2>九、现状边界</h2>
 <table>
 <thead>
@@ -268,7 +268,7 @@ blockquote{border-left:3px solid #9d523c;margin:10px 0;padding:2px 12px;backgrou
 </thead>
 <tbody><tr>
 <td>文档版本</td>
-<td>原六份 Word/PDF 是 V1.0 基线；07/08 是 V1.1 增补；本文对当前实现优先</td>
+<td>原六份 Word/PDF 是 V1.0 基线；07/08 是 V1.1 增补；本文对当前实现优先（V1.1.2 变化见第十节）</td>
 </tr>
 <tr>
 <td>原型</td>
@@ -292,7 +292,7 @@ blockquote{border-left:3px solid #9d523c;margin:10px 0;padding:2px 12px;backgrou
 </tr>
 <tr>
 <td>测试</td>
-<td>2026-11-14 标准 CLI 17 项、浏览器 42 项通过；390px 沿用历史独立视口记录</td>
+<td>2026-12-20 复验：链接检查、CLI 30 项（bid-tool 19 + llm-run mock 11）、浏览器 smoke 42 项通过；2026-11-14 的 V1.1.1 记录为 CLI 17 项 + 宿主 Edge 42 项</td>
 </tr>
 <tr>
 <td>覆盖规则</td>
@@ -324,4 +324,34 @@ blockquote{border-left:3px solid #9d523c;margin:10px 0;padding:2px 12px;backgrou
 </tr>
 </tbody></table>
 <p>这些边界不是免责声明，而是下一轮验证清单：先补真实文档金标，再做小样本试点，最后才讨论线上化和规模化。</p>
+<h2>十、V1.1.2 增补（2026-12-20）：可选 DeepSeek 抽取适配层与演示提速</h2>
+<p>V1.1.2 不改变 V1.1 的产品边界和门禁规则，只补三件事：给“真实 API 抽取”一个可选、可审计的本地入口；让浏览器演示可以跳过模拟等待；把工作副本、文档与发布包重新对齐。</p>
+<h3>10.1 可选 DeepSeek 抽取适配层（llm-run.mjs）</h3>
+<p>默认流程仍是宿主 AI 读文本、产出抽取 JSON，CLI 负责校验、确认与导出；<code>bid-tool.mjs</code> 保持离线。需要本地脚本自己调用模型时，使用独立的 <code>scripts/llm-run.mjs</code>：</p>
+<ul>
+<li>兼容 OpenAI 接口格式，默认配置指向 DeepSeek（<code>BID_LLM_BASE_URL=https://api.deepseek.com/v1</code>，<code>BID_LLM_MODEL=deepseek-chat</code>）。</li>
+<li>Key 只从项目 <code>.env</code> 或环境变量读取，不支持 <code>--api-key</code> 命令行参数，不写入日志、用量记录或错误信息；<code>.env</code> 已被 git 忽略，不得打包或发给别人。</li>
+<li>先 <code>--dry-run</code> 检查配置与来源，不调用 API；正式调用只产出 <code>&lt;项目目录&gt;/extraction.draft.json</code> 和 <code>llm-usage.json</code>（模型、token、耗时，不含 Key）。</li>
+<li>只生成候选，不导入、不确认；仍要人工核对后手动运行 <code>bid-tool.mjs extraction --file</code>，再由真人执行 <code>confirm-extraction</code>。</li>
+<li>模型输出不合规时保留 <code>extraction.draft.invalid.json</code> 与 <code>llm-raw-response.txt</code>，不自动改分、不补项。</li>
+<li>当前只接“抽取”一步；单次调用默认上限 40,000 字符（可调到 50,000），不会自动分块；更长的文件要按章节或评分表拆分。</li>
+<li>真实招标材料发送给第三方 API 前，需确认授权并脱敏。</li>
+</ul>
+<p>适配层有 11 项 <code>node:test</code> mock 测试（<code>.env</code> 解析、请求重试、Key 不泄露、校验失败保留候选与原始响应等），全程不联网。</p>
+<h3>10.2 浏览器演示“立即完成”</h3>
+<p>模拟生成阶段的等待节奏由演示脚本控制；新增的“立即完成（跳过模拟等待）”按钮只跳过等待，不跳过任何校验：抽取确认、95% 加权覆盖门禁、确认快照失效规则都不变。页面仍全程标注“演示模式 / 模拟数据”。</p>
+<h3>10.3 复验口径（2026-12-20）</h3>
+<p><code>verify-release.js</code> 增加 <code>llm-run-tests</code> 检查，<code>verify-links.js</code> 增加 07/08 与适配层文件的存在性检查。2026-12-20 在开发环境（Linux，Playwright 自带 Chromium headless）复跑：</p>
+<ul>
+<li>链接与必需文件：通过；</li>
+<li>CLI 测试 30 项：<code>bid-tool</code> 19 项 + <code>llm-run</code> mock 11 项，通过；</li>
+<li>浏览器 smoke 42 项：通过。</li>
+</ul>
+<p>2026-11-14 的 V1.1.1 证据（宿主 Edge 42 项、CLI 17 项）仍保留在 <code>verification-summary.json</code> 的历史字段中。V1.1.2 的 ZIP、<code>release-manifest.json</code>、<code>verification-summary.json</code> 已同步更新；V1.1.1 ZIP 作为历史快照保留在 <code>03_发布包/</code>。</p>
+<h3>10.4 仍未改变</h3>
+<ul>
+<li>仍然只有“抽取”一步接入可选的真实模型；大纲与正文仍由宿主 AI 或人工完成。</li>
+<li>原型仍是纯前端模拟，未接本地 CLI、扣子或飞书；CLI 仍不调用模型、不联网。</li>
+<li>4–8 小时、98%、≤¥20 仍是待验证目标；真实金标评测、访谈、试点和线上联调仍未执行。</li>
+</ul>
 </main></body></html>

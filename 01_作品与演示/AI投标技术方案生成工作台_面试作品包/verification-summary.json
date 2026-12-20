@@ -1,9 +1,9 @@
 {
-  "release_version": "1.1.1",
-  "verification_date": "2026-11-14",
+  "release_version": "1.1.2",
+  "verification_date": "2026-12-20",
   "scope": "full",
-  "node_version": "v24.22.1",
-  "platform": "win32",
+  "node_version": "v22.23.5",
+  "platform": "linux",
   "checks": [
     {
       "id": "links",
@@ -16,59 +16,111 @@
       "exit_code": 0
     },
     {
+      "id": "llm-run-tests",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
       "id": "demo-smoke",
       "status": "passed",
       "exit_code": 0
     }
   ],
-  "cli_tests_passed": 17,
+  "cli_tests_passed": 30,
+  "cli_tests_breakdown": {
+    "bid-tool": 19,
+    "llm-run": 11
+  },
   "ui_smoke_checks_passed": 42,
-  "ui_browser": "Edge (channel msedge)",
+  "ui_browser": "Bundled Chromium",
   "overall_status": "passed",
   "gold_evaluation": "awaiting_authorized_input",
   "source_files": [
     {
       "path": "source/scripts/verify-release.js",
-      "sha256": "641640fd5f39b1089a46a749c2e40a77f437e258347c915b66cc225c097fd095",
-      "bytes": 12698,
+      "sha256": "cc20bf1ed025f4bd4ed0ca333c6a6138a894c4a580e0293fa82a357c3e0e0af3",
+      "bytes": 13276,
       "error": null
     },
     {
       "path": "source/scripts/verify-links.js",
-      "sha256": "a3f0ac76589e586ea34630db7fe1bcb3c3112ca745bae2e5b059e5e40409462f",
-      "bytes": 1734,
+      "sha256": "61389b2157ac8fa1bf4b1e1f54926206079b96bea55a52595041c91383e72682",
+      "bytes": 2054,
       "error": null
     },
     {
       "path": "source/scripts/demo-smoke.js",
-      "sha256": "708bf1173a207bfe8d40809573e14287233fdc2011424749623df8e5e91edb6e",
-      "bytes": 18333,
+      "sha256": "7332b23ac10511685ec773fb4f5a3dcfa59ea2688e7cfd074709875d6899c434",
+      "bytes": 18342,
       "error": null
     },
     {
       "path": "skills/bid-proposal-local/tests/bid-tool.test.mjs",
-      "sha256": "23c014a528a422b2ae4196bc4f6c3897b705d8c9deb9fb7f0dff4287d405f876",
-      "bytes": 28989,
+      "sha256": "5fdd769ec73e8a66205f32d40f046797e19eb620df2f5f8cf8e6f78c60f4c654",
+      "bytes": 29599,
+      "error": null
+    },
+    {
+      "path": "skills/bid-proposal-local/tests/llm-run.test.mjs",
+      "sha256": "664bbd293b428ffec8156648caeb5881ba426d6cdb32391a1cb58c5fe9a05496",
+      "bytes": 8765,
       "error": null
     },
     {
       "path": "skills/bid-proposal-local/scripts/bid-tool.mjs",
-      "sha256": "5010d27049d2012484f7d00abfce55b7aa732011423f3d6c1b6be97ac1271054",
-      "bytes": 58038,
+      "sha256": "6022786e7a0b457173ed215d17858511fc26ab4da84f1509aad150a0239b7438",
+      "bytes": 59449,
+      "error": null
+    },
+    {
+      "path": "skills/bid-proposal-local/scripts/llm-run.mjs",
+      "sha256": "2fdbd737e313ffe41aec839ad15021430327099bacde6ef2d513f81c4a8fd571",
+      "bytes": 14776,
+      "error": null
+    },
+    {
+      "path": "skills/bid-proposal-local/scripts/llm-client.mjs",
+      "sha256": "9bae95d21293e33154619202a2f13ffd26f4e43078abe8bd212540e9693643e5",
+      "bytes": 5192,
+      "error": null
+    },
+    {
+      "path": "skills/bid-proposal-local/scripts/llm-config.mjs",
+      "sha256": "10be53b9e8889d064224866f72e48063d5dddf154a7f437ee3a52f3d5bccc153",
+      "bytes": 4121,
+      "error": null
+    },
+    {
+      "path": "skills/bid-proposal-local/scripts/llm-prompt.mjs",
+      "sha256": "ca262af60e4874c2413536ed21a6a82f60b546e8c2698484b1213fe2fb5a4635",
+      "bytes": 2599,
       "error": null
     },
     {
       "path": "index.html",
-      "sha256": "e1b6b2fd871e2d7cc1080ae23a34dff13a8daf0d49f938510117386db6f27b9a",
-      "bytes": 71561,
+      "sha256": "302e6dcb4ff8474f7dbdfcbd9991bc1af974ee6955f87a2ba7fe18447c1d3d4e",
+      "bytes": 70868,
       "error": null
     },
     {
       "path": "demo.html",
-      "sha256": "298607f3cbfc4ea16d153096c3cc9734cc523fcf03c82a315da19471bd3eedf2",
-      "bytes": 104000,
+      "sha256": "0e96dccd68406899001d2f5d08fbca60edddf455090539cb1449445677023dd0",
+      "bytes": 104321,
       "error": null
     }
   ],
-  "raw_evidence_sha256": "62cac46100cd51bb8bd1b0ab03fa049d4e15142d5cbbe67d59d8976090878115"
+  "history": [
+    {
+      "release_version": "1.1.1",
+      "verification_date": "2026-11-14",
+      "node_version": "v24.22.1",
+      "platform": "win32",
+      "cli_tests_passed": 17,
+      "ui_smoke_checks_passed": 42,
+      "ui_browser": "Edge (channel msedge)",
+      "overall_status": "passed"
+    }
+  ],
+  "raw_evidence_sha256": "a889978d71e10fc81b924a07e14d07c04156a4d90419e906e349d9ebfc4e0293",
+  "raw_evidence_note": "raw_evidence_sha256 是本地 .review/validation/validation-result.json 的 SHA-256；.review/ 已被 git 忽略，可用统一验收入口复跑生成。"
 }

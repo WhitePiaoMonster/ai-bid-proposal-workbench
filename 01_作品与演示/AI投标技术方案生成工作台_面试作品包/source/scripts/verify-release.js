@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * 作品包发布前自测：按顺序执行链接检查、bid-tool 测试、UI smoke。
+ * 作品包发布前自测：按顺序执行链接检查、全部 CLI 单元测试（bid-tool + llm-run mock）、UI smoke。
  *
  * 只使用 Node 内置模块；从本文件位置推导作品包根目录。
  * 所有子进程都通过 spawnSync(process.execPath, [绝对路径...]) 启动，
@@ -32,7 +32,7 @@ const USAGE = [
   '  1  功能失败（存在未通过且非环境阻塞的检查）',
   '  2  环境阻塞（如 spawn EPERM、无可用浏览器、缺 playwright）或无法开始检查',
   '',
-  '说明: --links-only 不是完整验收，不能替代 bid-tool 测试与 UI smoke。',
+  '说明: --links-only 不是完整验收，不能替代 CLI 单元测试与 UI smoke。',
 ].join('\n');
 
 const CHECKS = [
@@ -51,11 +51,18 @@ const CHECKS = [
     logBase: '02-bid-tool-tests',
   },
   {
+    id: 'llm-run-tests',
+    label: 'llm-run 适配层单元测试（mock，不联网）',
+    file: path.join(ROOT, 'skills', 'bid-proposal-local', 'tests', 'llm-run.test.mjs'),
+    nodeTest: true,
+    logBase: '03-llm-run-tests',
+  },
+  {
     id: 'demo-smoke',
     label: 'demo UI smoke',
     file: path.join(ROOT, 'source', 'scripts', 'demo-smoke.js'),
     nodeTest: false,
-    logBase: '03-demo-smoke',
+    logBase: '04-demo-smoke',
   },
 ];
 
@@ -64,7 +71,12 @@ const KEY_SOURCE_FILES = [
   'source/scripts/verify-links.js',
   'source/scripts/demo-smoke.js',
   'skills/bid-proposal-local/tests/bid-tool.test.mjs',
+  'skills/bid-proposal-local/tests/llm-run.test.mjs',
   'skills/bid-proposal-local/scripts/bid-tool.mjs',
+  'skills/bid-proposal-local/scripts/llm-run.mjs',
+  'skills/bid-proposal-local/scripts/llm-client.mjs',
+  'skills/bid-proposal-local/scripts/llm-config.mjs',
+  'skills/bid-proposal-local/scripts/llm-prompt.mjs',
   'index.html',
   'demo.html',
 ];
@@ -350,8 +362,8 @@ function main(argv) {
   const resultPath = path.join(outDir, RESULT_FILE);
 
   const scopeNote = linkOnly
-    ? 'links-only: 仅执行链接与必需文件自测；未执行 bid-tool 测试和 UI smoke，不能视为完整验收。'
-    : 'full: 顺序执行链接、bid-tool 测试、UI smoke；自动检查通过不替代真实招标文件的人工评测。';
+    ? 'links-only: 仅执行链接与必需文件自测；未执行 CLI 单元测试和 UI smoke，不能视为完整验收。'
+    : 'full: 顺序执行链接、CLI 单元测试（bid-tool + llm-run mock）和 UI smoke；自动检查通过不替代真实招标文件的人工评测。';
 
   const report = {
     generated_by: 'source/scripts/verify-release.js',

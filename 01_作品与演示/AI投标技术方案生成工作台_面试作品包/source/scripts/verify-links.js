@@ -44,8 +44,16 @@ const expected = [
   "docs/04-workflow-diagnosis.docx",
   "docs/05-prompt-engineering.docx",
   "docs/06-interview-story.docx",
+  "docs/07-delivery-update.html",
+  "docs/07-delivery-update.pdf",
+  "docs/08-user-research-plan.html",
+  "docs/08-user-research-plan.pdf",
   "prompts/README.md",
+  "skills/bid-proposal-local/SKILL.md",
+  "skills/bid-proposal-local/scripts/llm-run.mjs",
   "source/markdown/01-requirements.md",
+  "source/markdown/07-delivery-update.md",
+  "source/markdown/08-user-research-plan.md",
 ];
 for (const rel of expected) {
   if (!fs.existsSync(path.join(root, rel))) {
