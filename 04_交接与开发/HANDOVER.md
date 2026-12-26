@@ -56,7 +56,7 @@ node skills/bid-proposal-local/scripts/bid-tool.mjs demo --out ./runs/handover-d
 
 1. **终审本地框架样本。** 从样本入口对照原文定位、评分映射、非计分记录和待补材料。业务审核人决定样本的展示用途，保留问题及修订记录。
 2. **验证真实业务质量。** 使用获准且脱敏的正式材料，按[评测流程](../01_作品与演示/AI投标技术方案生成工作台_面试作品包/evaluation/README.md)建立双人标注、仲裁及冻结版本记录。分别验证抽取召回、强制项漏项、来源正确性和无依据事实；4–8 小时、98% 和 ≤¥20 仍是试点目标。95% 是已实现的覆盖率门槛。
-3. **建立版本管理。** 当前本地仓库已有提交，远端为 `https://github.com/WhitePiaoMonster/ai-bid-proposal-workbench.git`；推送需所有者在本机执行。按 [GitHub 管理说明](GITHUB-MANAGEMENT.md)审查纳入范围并验证 Actions。现有 CI 配置覆盖链接与 CLI（含 API 适配层 mock 测试），浏览器复验在宿主运行。
+3. **版本管理（2026-12-26 已归档）。** 仓库已推送到 `https://github.com/WhitePiaoMonster/ai-bid-proposal-workbench` 并按所有者授权公开，当前主线为 V1.1.2。后续改动按 [GitHub 管理说明](GITHUB-MANAGEMENT.md)持续审查范围并验证 Actions；现有 CI 覆盖链接与 CLI（含 API 适配层 mock 测试），浏览器复验仍在宿主运行。
 4. **按试点需要安排线上联调。** 从扣子文档写入参数、循环边界、分块抽取和人工确认开始验证，保存失败案例与复验记录。
 
 Codex 负责范围、验收和复核，DeepSeek Harness 在隔离 worktree 执行。一个 worktree 同时接一个任务。执行失败先核对已有文件和错误原因，再决定重试。新增文件和缓存优先放在 D 盘。保留演示标识，真实投标证据缺失时标注待补，凭据与本地样本留在各自的受控位置。提交、推送与发布遵循用户授权。
